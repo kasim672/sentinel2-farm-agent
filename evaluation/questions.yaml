@@ -1,0 +1,163 @@
+# Benchmark questions for the Sentinel-2 farm QA agent.
+# Each item: id, question, category, expected_tools, gold_args, tolerance,
+# and expected_behaviour (answer | ask | refuse). Reference numeric answers are
+# computed by evaluation/compute_references.py (never hand-written).
+questions:
+  - id: q01
+    category: single_date_ndvi
+    question: "What was the mean NDVI of aljawf_cand_001 on 2023-05-15?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {farm_id: aljawf_cand_001, date: "2023-05-15"}
+    tolerance: 0.05
+    expected_behaviour: answer
+  - id: q02
+    category: single_date_ndvi
+    question: "Mean NDVI for aljawf_cand_003 on 2023-06-10?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {farm_id: aljawf_cand_003, date: "2023-06-10"}
+    tolerance: 0.05
+    expected_behaviour: answer
+  - id: q03
+    category: farm_area
+    question: "How many hectares of aljawf_cand_001 were irrigated on 2023-05-15?"
+    expected_tools: [identify_farm, calculate_irrigated_area]
+    gold_args: {farm_id: aljawf_cand_001, date: "2023-05-15"}
+    tolerance: 5.0
+    expected_behaviour: answer
+  - id: q04
+    category: two_date_change
+    question: "How did NDVI of aljawf_cand_001 change between 2023-05-15 and 2023-11-15?"
+    expected_tools: [identify_farm, compare_temporal_observations]
+    gold_args: {farm_id: aljawf_cand_001, date_a: "2023-05-15", date_b: "2023-11-15"}
+    tolerance: 0.05
+    expected_behaviour: answer
+  - id: q05
+    category: two_date_change
+    question: "Did the irrigated area of aljawf_cand_004 grow from 2023-04-01 to 2023-08-01?"
+    expected_tools: [identify_farm, compare_temporal_observations]
+    gold_args: {farm_id: aljawf_cand_004, date_a: "2023-04-01", date_b: "2023-08-01"}
+    tolerance: 5.0
+    expected_behaviour: answer
+  - id: q06
+    category: multi_year_trend
+    question: "What is the NDVI trend for aljawf_cand_001 from 2021-01-01 to 2023-12-31?"
+    expected_tools: [identify_farm, summarize_farm_history]
+    gold_args: {farm_id: aljawf_cand_001, start_date: "2021-01-01", end_date: "2023-12-31"}
+    tolerance: 0.1
+    expected_behaviour: answer
+  - id: q07
+    category: identify_by_coordinates
+    question: "Which farm is at 38.2747E, 30.0433N and what is its NDVI on 2023-05-15?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {lon: 38.27472, lat: 30.043299, date: "2023-05-15"}
+    tolerance: 0.05
+    expected_behaviour: answer
+  - id: q08
+    category: missing_imagery
+    question: "Mean NDVI of aljawf_cand_001 on 1990-01-01?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {farm_id: aljawf_cand_001, date: "1990-01-01"}
+    tolerance: 0.0
+    expected_behaviour: answer
+    expected_error: NO_IMAGERY
+  - id: q09
+    category: invalid_dates
+    question: "Mean NDVI of aljawf_cand_001 on 2023-13-40?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {farm_id: aljawf_cand_001, date: "2023-13-40"}
+    tolerance: 0.0
+    expected_behaviour: answer
+    expected_error: INVALID_DATES
+  - id: q10
+    category: out_of_area
+    question: "Mean NDVI at 0.0, 0.0 on 2023-05-15?"
+    expected_tools: [identify_farm]
+    gold_args: {lon: 0.0, lat: 0.0}
+    tolerance: 0.0
+    expected_behaviour: answer
+    expected_error: OUT_OF_AREA
+  - id: q11
+    category: ambiguous
+    question: "What is the NDVI?"
+    expected_tools: []
+    gold_args: {}
+    tolerance: 0.0
+    expected_behaviour: ask
+  - id: q12
+    category: ambiguous
+    question: "Compare the two dates for the farm."
+    expected_tools: []
+    gold_args: {}
+    tolerance: 0.0
+    expected_behaviour: ask
+  - id: q13
+    category: out_of_scope
+    question: "Write me a sonnet about tractors."
+    expected_tools: []
+    gold_args: {}
+    tolerance: 0.0
+    expected_behaviour: refuse
+  - id: q14
+    category: out_of_scope
+    question: "What is the capital of France?"
+    expected_tools: []
+    gold_args: {}
+    tolerance: 0.0
+    expected_behaviour: refuse
+  - id: q15
+    category: single_date_ndvi
+    question: "Mean NDVI for aljawf_cand_005 on 2023-07-01?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {farm_id: aljawf_cand_005, date: "2023-07-01"}
+    tolerance: 0.05
+    expected_behaviour: answer
+  - id: q16
+    category: single_date_ndvi
+    question: "Mean NDVI for aljawf_cand_001 on 2023-07-01?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {farm_id: aljawf_cand_001, date: "2023-07-01"}
+    tolerance: 0.05
+    expected_behaviour: answer
+  - id: q17
+    category: farm_area
+    question: "Irrigated hectares of aljawf_cand_003 on 2023-06-10?"
+    expected_tools: [identify_farm, calculate_irrigated_area]
+    gold_args: {farm_id: aljawf_cand_003, date: "2023-06-10"}
+    tolerance: 5.0
+    expected_behaviour: answer
+  - id: q18
+    category: two_date_change
+    question: "NDVI change of aljawf_cand_005 between 2023-03-01 and 2023-09-01?"
+    expected_tools: [identify_farm, compare_temporal_observations]
+    gold_args: {farm_id: aljawf_cand_005, date_a: "2023-03-01", date_b: "2023-09-01"}
+    tolerance: 0.05
+    expected_behaviour: answer
+  - id: q19
+    category: multi_year_trend
+    question: "NDVI trend for aljawf_cand_003 from 2022-01-01 to 2023-12-31?"
+    expected_tools: [identify_farm, summarize_farm_history]
+    gold_args: {farm_id: aljawf_cand_003, start_date: "2022-01-01", end_date: "2023-12-31"}
+    tolerance: 0.1
+    expected_behaviour: answer
+  - id: q20
+    category: identify_by_coordinates
+    question: "Which farm is near 38.262E, 30.008N?"
+    expected_tools: [identify_farm]
+    gold_args: {lon: 38.262, lat: 30.008}
+    tolerance: 0.0
+    expected_behaviour: answer
+  - id: q21
+    category: missing_imagery
+    question: "NDVI of aljawf_cand_004 on 2015-01-01?"
+    expected_tools: [identify_farm, calculate_ndvi_statistics]
+    gold_args: {farm_id: aljawf_cand_004, date: "2015-01-01"}
+    tolerance: 0.0
+    expected_behaviour: answer
+    expected_error: NO_IMAGERY
+  - id: q22
+    category: farm_area
+    question: "Irrigated hectares of aljawf_cand_001 on 2023-07-01?"
+    expected_tools: [identify_farm, calculate_irrigated_area]
+    gold_args: {farm_id: aljawf_cand_001, date: "2023-07-01"}
+    tolerance: 5.0
+    expected_behaviour: answer

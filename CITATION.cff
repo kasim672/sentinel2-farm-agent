@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Sentinel-2 farm QA agent: tool-grounded question answering over Sentinel-2 imagery"
+type: software
+authors:
+  - family-names: Ghanchi
+    given-names: Kasim
+license: MIT
+repository-code: "https://github.com/kasim672/sentinel2-farm-qa-agent"
+date-released: "2026-11-29"

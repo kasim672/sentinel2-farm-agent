@@ -1,0 +1,11 @@
+# LLM backend configuration for the Sentinel-2 farm QA agent.
+# Switch `provider` to use a different backend. The agent only uses the LLM to
+# pick tools and arguments; all numbers come from the deterministic tools.
+
+provider: ollama          # ollama | openai
+model: qwen2.5:3b         # must support tool/function calling
+host: http://127.0.0.1:11434
+
+# For an OpenAI-compatible endpoint, set provider: openai and fill:
+# base_url: https://api.openai.com/v1
+# api_key: ${OPENAI_API_KEY}

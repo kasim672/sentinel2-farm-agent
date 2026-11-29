@@ -1,0 +1,247 @@
+{
+  "source": "data/farm_catalogue/aljawf_candidates_2023.geojson (UNREVIEWED candidates)",
+  "farms": {
+    "aljawf_cand_001": {
+      "lon": 38.27472,
+      "lat": 30.043299,
+      "results": {
+        "2023-05-15": {
+          "farm": {
+            "status": "ok",
+            "ndvi": {
+              "mean": 0.41100410696961853,
+              "median": 0.39702568724650744,
+              "std": 0.07320148209994193,
+              "min": 0.3000409332787556,
+              "max": 0.5970087245533858,
+              "p10": 0.321981344430324,
+              "p90": 0.5136707685163687,
+              "valid_pixel_count": 2393,
+              "scope": "farm",
+              "provenance": {
+                "stac_item_ids": [
+                  "S2A_MSIL2A_20230517T080611_R078_T37RDP_20230517T134138"
+                ],
+                "acquisition_datetimes": [
+                  "2023-05-17T08:06:11.024000+00:00"
+                ],
+                "valid_pixel_fraction": 1.0,
+                "crs": "EPSG:32637",
+                "collection": "sentinel-2-l2a",
+                "offset_corrected": true,
+                "requested_date": "2023-05-15",
+                "actual_date": "2023-05-17",
+                "date_offset_days": 2,
+                "scenes_considered": 1,
+                "notes": null
+              }
+            }
+          },
+          "window": {
+            "status": "ok",
+            "ndvi": {
+              "mean": 0.38679075901992055,
+              "median": 0.3674982471647338,
+              "std": 0.2579498353147773,
+              "min": -0.07849829351535839,
+              "max": 0.9616707616707615,
+              "p10": 0.06996668253212751,
+              "p90": 0.8348789855418722,
+              "valid_pixel_count": 40000,
+              "scope": "window",
+              "provenance": {
+                "stac_item_ids": [
+                  "S2A_MSIL2A_20230517T080611_R078_T37RDP_20230517T134138"
+                ],
+                "acquisition_datetimes": [
+                  "2023-05-17T08:06:11.024000+00:00"
+                ],
+                "valid_pixel_fraction": 1.0,
+                "crs": "EPSG:32637",
+                "collection": "sentinel-2-l2a",
+                "offset_corrected": true,
+                "requested_date": "2023-05-15",
+                "actual_date": "2023-05-17",
+                "date_offset_days": 2,
+                "scenes_considered": 1,
+                "notes": null
+              }
+            }
+          }
+        },
+        "2023-08-15": {
+          "farm": {
+            "status": "ok",
+            "ndvi": {
+              "mean": 0.7325947080817063,
+              "median": 0.8012489052241643,
+              "std": 0.15664709339582655,
+              "min": 0.300163132137031,
+              "max": 0.9088872292755789,
+              "p10": 0.47009198483139547,
+              "p90": 0.8674835758687285,
+              "valid_pixel_count": 11646,
+              "scope": "farm",
+              "provenance": {
+                "stac_item_ids": [
+                  "S2A_MSIL2A_20230815T080611_R078_T37RDP_20241027T054820"
+                ],
+                "acquisition_datetimes": [
+                  "2023-08-15T08:06:11.024000+00:00"
+                ],
+                "valid_pixel_fraction": 1.0,
+                "crs": "EPSG:32637",
+                "collection": "sentinel-2-l2a",
+                "offset_corrected": true,
+                "requested_date": "2023-08-15",
+                "actual_date": "2023-08-15",
+                "date_offset_days": 0,
+                "scenes_considered": 1,
+                "notes": null
+              }
+            }
+          },
+          "window": {
+            "status": "ok",
+            "ndvi": {
+              "mean": 0.40229857061541396,
+              "median": 0.38752479271755436,
+              "std": 0.32508147671742094,
+              "min": -0.08391608391608388,
+              "max": 0.9088872292755789,
+              "p10": 0.0433526011560694,
+              "p90": 0.8447001628470427,
+              "valid_pixel_count": 40000,
+              "scope": "window",
+              "provenance": {
+                "stac_item_ids": [
+                  "S2A_MSIL2A_20230815T080611_R078_T37RDP_20241027T054820"
+                ],
+                "acquisition_datetimes": [
+                  "2023-08-15T08:06:11.024000+00:00"
+                ],
+                "valid_pixel_fraction": 1.0,
+                "crs": "EPSG:32637",
+                "collection": "sentinel-2-l2a",
+                "offset_corrected": true,
+                "requested_date": "2023-08-15",
+                "actual_date": "2023-08-15",
+                "date_offset_days": 0,
+                "scenes_considered": 1,
+                "notes": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "aljawf_cand_005": {
+      "lon": 38.289821,
+      "lat": 30.04278,
+      "results": {
+        "2023-05-15": {
+          "farm": {
+            "status": "ok",
+            "ndvi": {
+              "mean": 0.6913661281853097,
+              "median": 0.7142857142857143,
+              "std": 0.18578254225366836,
+              "min": 0.3004872766648619,
+              "max": 0.9492686539529716,
+              "p10": 0.41730989253677453,
+              "p90": 0.9040944580596375,
+              "valid_pixel_count": 14420,
+              "scope": "farm",
+              "provenance": {
+                "stac_item_ids": [
+                  "S2A_MSIL2A_20230517T080611_R078_T37RDP_20230517T134138"
+                ],
+                "acquisition_datetimes": [
+                  "2023-05-17T08:06:11.024000+00:00"
+                ],
+                "valid_pixel_fraction": 1.0,
+                "crs": "EPSG:32637",
+                "collection": "sentinel-2-l2a",
+                "offset_corrected": true,
+                "requested_date": "2023-05-15",
+                "actual_date": "2023-05-17",
+                "date_offset_days": 2,
+                "scenes_considered": 1,
+                "notes": null
+              }
+            }
+          },
+          "window": {
+            "status": "ok",
+            "ndvi": {
+              "mean": 0.4543998772264631,
+              "median": 0.43352114781478807,
+              "std": 0.2955593738707373,
+              "min": -0.08181537511577647,
+              "max": 0.9622174047692784,
+              "p10": 0.07043650793650796,
+              "p90": 0.8863775987266699,
+              "valid_pixel_count": 40000,
+              "scope": "window",
+              "provenance": {
+                "stac_item_ids": [
+                  "S2A_MSIL2A_20230517T080611_R078_T37RDP_20230517T134138"
+                ],
+                "acquisition_datetimes": [
+                  "2023-05-17T08:06:11.024000+00:00"
+                ],
+                "valid_pixel_fraction": 1.0,
+                "crs": "EPSG:32637",
+                "collection": "sentinel-2-l2a",
+                "offset_corrected": true,
+                "requested_date": "2023-05-15",
+                "actual_date": "2023-05-17",
+                "date_offset_days": 2,
+                "scenes_considered": 1,
+                "notes": null
+              }
+            }
+          }
+        },
+        "2023-08-15": {
+          "farm": {
+            "status": "error",
+            "code": "NO_ACTIVE_FARM",
+            "message": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+          },
+          "window": {
+            "status": "ok",
+            "ndvi": {
+              "mean": 0.37734328136381046,
+              "median": 0.2799058774268833,
+              "std": 0.31831065765111827,
+              "min": -0.09630963096309632,
+              "max": 0.9088872292755789,
+              "p10": 0.050793650793650814,
+              "p90": 0.8212538906180524,
+              "valid_pixel_count": 40000,
+              "scope": "window",
+              "provenance": {
+                "stac_item_ids": [
+                  "S2A_MSIL2A_20230815T080611_R078_T37RDP_20241027T054820"
+                ],
+                "acquisition_datetimes": [
+                  "2023-08-15T08:06:11.024000+00:00"
+                ],
+                "valid_pixel_fraction": 1.0,
+                "crs": "EPSG:32637",
+                "collection": "sentinel-2-l2a",
+                "offset_corrected": true,
+                "requested_date": "2023-08-15",
+                "actual_date": "2023-08-15",
+                "date_offset_days": 0,
+                "scenes_considered": 1,
+                "notes": null
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install numpy scipy pydantic pyyaml requests pytest pyproj shapely rasterio scikit-image pandas openai pystac-client planetary-computer odc-stac xarray geopandas matplotlib
+      - run: python -m pytest -m "not integration" -q

@@ -1,0 +1,18 @@
+{
+  "type": "FeatureCollection",
+  "name": "demo_center_pivots_al_jawf",
+  "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
+  "_note": "DEMO catalogue, unreviewed. Center pivots near 30.00 N, 38.25 E (Al Jawf region, Saudi Arabia). Coordinates are approximate seed points for demonstration; they were chosen to lie in the supported bbox and MUST be re-verified against imagery before any research use.",
+  "features": [
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [38.250, 30.000]},
+     "properties": {"farm_id": "demo_pivot_01", "name": "Demo Pivot 01", "label_status": "demo, unreviewed"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [38.262, 30.008]},
+     "properties": {"farm_id": "demo_pivot_02", "name": "Demo Pivot 02", "label_status": "demo, unreviewed"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [38.238, 30.012]},
+     "properties": {"farm_id": "demo_pivot_03", "name": "Demo Pivot 03", "label_status": "demo, unreviewed"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [38.255, 29.990]},
+     "properties": {"farm_id": "demo_pivot_04", "name": "Demo Pivot 04", "label_status": "demo, unreviewed"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [38.243, 29.985]},
+     "properties": {"farm_id": "demo_pivot_05", "name": "Demo Pivot 05", "label_status": "demo, unreviewed"}}
+  ]
+}

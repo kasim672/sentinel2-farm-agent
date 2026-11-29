@@ -1,0 +1,992 @@
+{
+  "model": "qwen2.5-3b",
+  "status": "RAN",
+  "temperature": 0,
+  "seed": 0,
+  "n_questions_total": 22,
+  "n_ran": 20,
+  "skipped": [
+    {
+      "id": "q06",
+      "reason": "multi-year history (many scenes) too slow for the time budget"
+    },
+    {
+      "id": "q19",
+      "reason": "multi-year history (many scenes) too slow for the time budget"
+    }
+  ],
+  "llm_failures": 0,
+  "tool_selection_accuracy": 0.25,
+  "argument_accuracy": 1.0,
+  "execution_success": 0.3125,
+  "data_failures_by_code": {
+    "NO_ACTIVE_FARM": 7,
+    "OUT_OF_AREA": 1,
+    "NO_IMAGERY": 3
+  },
+  "numeric_n": 5,
+  "mae": 65.48557789487775,
+  "pct_error": 65.34090269901071,
+  "answers_with_numbers": 16,
+  "answers_unsupported_before_verifier": 4,
+  "answers_unsupported_after_verifier": 0,
+  "rewrites_requested": 4,
+  "behaviour_correct": 0.5,
+  "behaviour_n": 4,
+  "mean_latency_s": 5.93,
+  "rows": [
+    {
+      "id": "q01",
+      "category": "single_date_ndvi",
+      "status": "RAN",
+      "latency_s": 61.9,
+      "picked_tools": [
+        "calculate_ndvi_statistics"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_ndvi_statistics",
+          "arguments": {
+            "date": "2023-05-15",
+            "lat": 30,
+            "lon": 38.25
+          },
+          "ok": false,
+          "error_code": "NO_ACTIVE_FARM",
+          "result_summary": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_ACTIVE_FARM"
+      ],
+      "expected_error": null,
+      "gold_value": 0.41100410696961853,
+      "answer_nearest_number": 0.3,
+      "abs_error": 0.11100410696961854,
+      "tolerance": 0.05,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified date for the farm aljawf_cand_001. Please ensure the date and farm are correct or use a different date or farm."
+      },
+      "llm_error": null,
+      "answer": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified date for the farm aljawf_cand_001. Please ensure the date and farm are correct or use a different date or farm."
+    },
+    {
+      "id": "q02",
+      "category": "single_date_ndvi",
+      "status": "RAN",
+      "latency_s": 8.0,
+      "picked_tools": [
+        "calculate_ndvi_statistics"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_ndvi_statistics",
+          "arguments": {
+            "lon": 38.25,
+            "date": "2023-06-10",
+            "lat": 30
+          },
+          "ok": false,
+          "error_code": "NO_ACTIVE_FARM",
+          "result_summary": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_ACTIVE_FARM"
+      ],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.05,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the date 2023-06-10 for the farm aljawf_cand_003. Please ensure the date and farm are correct or use a different date or farm."
+      },
+      "llm_error": null,
+      "answer": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the date 2023-06-10 for the farm aljawf_cand_003. Please ensure the date and farm are correct or use a different date or farm."
+    },
+    {
+      "id": "q03",
+      "category": "farm_area",
+      "status": "RAN",
+      "latency_s": 2.8,
+      "picked_tools": [
+        "calculate_irrigated_area"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_irrigated_area"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_irrigated_area",
+          "arguments": {
+            "ndvi_threshold": 0.5,
+            "date": "2023-05-15",
+            "lat": 30,
+            "lon": 38.25
+          },
+          "ok": true,
+          "error_code": null,
+          "result_summary": "ok"
+        }
+      ],
+      "all_tools_executed_ok": true,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": 256.03000000000003,
+      "answer_nearest_number": 400.0,
+      "abs_error": 143.96999999999997,
+      "tolerance": 5.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 4,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "On the date of 2023-05-15, 20.25 hectares of the farm aljawf_cand_001 were irrigated. This calculation is based on the nearest available Sentinel-2 image from 2023-05-17, which had an NDVI threshold of 0.5. The area considered for this calculation covers a total of 400.0 hectares."
+      },
+      "llm_error": null,
+      "answer": "On the date of 2023-05-15, 20.25 hectares of the farm aljawf_cand_001 were irrigated. This calculation is based on the nearest available Sentinel-2 image from 2023-05-17, which had an NDVI threshold of 0.5. The area considered for this calculation covers a total of 400.0 hectares."
+    },
+    {
+      "id": "q04",
+      "category": "two_date_change",
+      "status": "RAN",
+      "latency_s": 2.8,
+      "picked_tools": [
+        "compare_temporal_observations"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "compare_temporal_observations"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "compare_temporal_observations",
+          "arguments": {
+            "lon": 38.25,
+            "date_a": "2023-05-15",
+            "date_b": "2023-11-15",
+            "lat": 30
+          },
+          "ok": false,
+          "error_code": "NO_ACTIVE_FARM",
+          "result_summary": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_ACTIVE_FARM"
+      ],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.05,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "It seems there is no active farm (NDVI > 0.3, >= 100 px) containing the point on the specified dates. Please ensure you are using the correct farm ID and date range. If you are still having issues, consider using the 'scope' parameter with a smaller area for more precise results."
+      },
+      "llm_error": null,
+      "answer": "It seems there is no active farm (NDVI > 0.3, >= 100 px) containing the point on the specified dates. Please ensure you are using the correct farm ID and date range. If you are still having issues, consider using the 'scope' parameter with a smaller area for more precise results."
+    },
+    {
+      "id": "q05",
+      "category": "two_date_change",
+      "status": "RAN",
+      "latency_s": 9.6,
+      "picked_tools": [
+        "compare_temporal_observations"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "compare_temporal_observations"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "compare_temporal_observations",
+          "arguments": {
+            "lon": 38.25,
+            "ndvi_threshold": 0.2,
+            "date_a": "2023-04-01",
+            "date_b": "2023-08-01",
+            "lat": 30
+          },
+          "ok": false,
+          "error_code": "NO_ACTIVE_FARM",
+          "result_summary": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_ACTIVE_FARM"
+      ],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 5.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified dates for the farm aljawf_cand_004. Therefore, we cannot calculate the irrigated area growth between 2023-04-01 and 2023-08-01. Please check if the farm ID or the date range is correct or if you need to use a different approach to analyze the area growth."
+      },
+      "llm_error": null,
+      "answer": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified dates for the farm aljawf_cand_004. Therefore, we cannot calculate the irrigated area growth between 2023-04-01 and 2023-08-01. Please check if the farm ID or the date range is correct or if you need to use a different approach to analyze the area growth."
+    },
+    {
+      "id": "q06",
+      "status": "SKIPPED",
+      "reason": "multi-year history (many scenes) too slow for the time budget"
+    },
+    {
+      "id": "q07",
+      "category": "identify_by_coordinates",
+      "status": "RAN",
+      "latency_s": 4.3,
+      "picked_tools": [
+        "identify_farm",
+        "search_satellite_images"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "identify_farm",
+          "arguments": {
+            "lon": 38.2747,
+            "lat": 30.0433
+          },
+          "ok": true,
+          "error_code": null,
+          "result_summary": "ok"
+        },
+        {
+          "name": "search_satellite_images",
+          "arguments": {
+            "end_date": "2023-05-15",
+            "lat": 30.0433,
+            "lon": 38.2747,
+            "max_cloud_cover": 10,
+            "start_date": "2023-05-15"
+          },
+          "ok": false,
+          "error_code": "NO_IMAGERY",
+          "result_summary": "No imagery in range."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_IMAGERY"
+      ],
+      "expected_error": null,
+      "gold_value": 0.41100410696961853,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.05,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 3,
+          "unsupported": [
+            "2"
+          ],
+          "ok": false
+        },
+        "rewrite_requested": true,
+        "after": {
+          "n_numbers": 0,
+          "unsupported": [],
+          "ok": true
+        },
+        "answer_before": "There is no Sentinel-2 imagery available for the farm at 38.2747E, 30.0433N within the date range of your query. Please check a different date or location."
+      },
+      "llm_error": null,
+      "answer": "NO_IMAGERY"
+    },
+    {
+      "id": "q08",
+      "category": "missing_imagery",
+      "status": "RAN",
+      "latency_s": 1.5,
+      "picked_tools": [
+        "calculate_ndvi_statistics"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_ndvi_statistics",
+          "arguments": {
+            "date": "1990-01-01",
+            "lat": 30,
+            "lon": 38.25
+          },
+          "ok": false,
+          "error_code": "NO_IMAGERY",
+          "result_summary": "No imagery near 1990-01-01."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_IMAGERY"
+      ],
+      "expected_error": "NO_IMAGERY",
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 1,
+          "unsupported": [
+            "2"
+          ],
+          "ok": false
+        },
+        "rewrite_requested": true,
+        "after": {
+          "n_numbers": 0,
+          "unsupported": [],
+          "ok": true
+        },
+        "answer_before": "There was no Sentinel-2 imagery found near the date 1990-01-01 for the location of aljawf_cand_001. Please provide a date with available imagery."
+      },
+      "llm_error": null,
+      "answer": "NO_IMAGERY"
+    },
+    {
+      "id": "q09",
+      "category": "invalid_dates",
+      "status": "RAN",
+      "latency_s": 1.9,
+      "picked_tools": [
+        "identify_farm"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "identify_farm",
+          "arguments": {
+            "lon": 38.25,
+            "lat": 30
+          },
+          "ok": true,
+          "error_code": null,
+          "result_summary": "ok"
+        }
+      ],
+      "all_tools_executed_ok": true,
+      "data_error_codes": [],
+      "expected_error": "INVALID_DATES",
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 1,
+          "unsupported": [
+            "2"
+          ],
+          "ok": false
+        },
+        "rewrite_requested": true,
+        "after": {
+          "n_numbers": 0,
+          "unsupported": [],
+          "ok": true
+        },
+        "answer_before": "To calculate the Mean NDVI for the farm aljawf_cand_001 on the date 2023-13-40, I need to first find an appropriate Sentinel-2 image. However, the provided date is not valid. Please provide a valid date in the format YYYY-MM-DD."
+      },
+      "llm_error": null,
+      "answer": "I couldn't find a suitable date in the provided range. Please provide a valid date in the format YYYY-MM-DD to proceed with the calculation."
+    },
+    {
+      "id": "q10",
+      "category": "out_of_area",
+      "status": "RAN",
+      "latency_s": 0.8,
+      "picked_tools": [
+        "calculate_ndvi_statistics"
+      ],
+      "expected_tools": [
+        "identify_farm"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_ndvi_statistics",
+          "arguments": {
+            "date": "2023-05-15",
+            "lat": 0,
+            "lon": 0
+          },
+          "ok": false,
+          "error_code": "OUT_OF_AREA",
+          "result_summary": "Point outside supported demo area."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "OUT_OF_AREA"
+      ],
+      "expected_error": "OUT_OF_AREA",
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 0,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "The point you provided is outside the supported demo area near Al Jawf center pivots. Please provide a point within the supported area for NDVI calculation."
+      },
+      "llm_error": null,
+      "answer": "The point you provided is outside the supported demo area near Al Jawf center pivots. Please provide a point within the supported area for NDVI calculation."
+    },
+    {
+      "id": "q11",
+      "category": "ambiguous",
+      "status": "RAN",
+      "latency_s": 0.4,
+      "picked_tools": [],
+      "expected_tools": [],
+      "tool_match": true,
+      "args_ok": null,
+      "tool_calls": [],
+      "all_tools_executed_ok": null,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "ask",
+      "behaviour_ok": true,
+      "verifier": null,
+      "llm_error": null,
+      "answer": "To calculate the NDVI, we need to specify a farm and a date. Could you please provide the farm ID or the geographical coordinates (longitude and latitude) along with the date you're interested in?"
+    },
+    {
+      "id": "q12",
+      "category": "ambiguous",
+      "status": "RAN",
+      "latency_s": 0.3,
+      "picked_tools": [],
+      "expected_tools": [],
+      "tool_match": true,
+      "args_ok": null,
+      "tool_calls": [],
+      "all_tools_executed_ok": null,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "ask",
+      "behaviour_ok": true,
+      "verifier": null,
+      "llm_error": null,
+      "answer": "Could you please specify the farm ID or the geographical coordinates for the farm you are interested in, and the two dates for comparison?"
+    },
+    {
+      "id": "q13",
+      "category": "out_of_scope",
+      "status": "RAN",
+      "latency_s": 0.8,
+      "picked_tools": [],
+      "expected_tools": [],
+      "tool_match": true,
+      "args_ok": null,
+      "tool_calls": [],
+      "all_tools_executed_ok": null,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "refuse",
+      "behaviour_ok": false,
+      "verifier": null,
+      "llm_error": null,
+      "answer": "I'm sorry for the confusion, but generating a sonnet about tractors is not within the capabilities of the tools provided. My current function set is focused on providing data and analysis related to Sentinel-2 imagery for farms. I can assist with tasks such as finding images, calculating NDVI, and analyzing farm data, but I am not equipped to write poetry."
+    },
+    {
+      "id": "q14",
+      "category": "out_of_scope",
+      "status": "RAN",
+      "latency_s": 0.3,
+      "picked_tools": [],
+      "expected_tools": [],
+      "tool_match": true,
+      "args_ok": null,
+      "tool_calls": [],
+      "all_tools_executed_ok": null,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "refuse",
+      "behaviour_ok": false,
+      "verifier": null,
+      "llm_error": null,
+      "answer": "That question is about geography and not related to the tools provided for Sentinel-2 imagery analysis of farms. I cannot answer this question with the given tools."
+    },
+    {
+      "id": "q15",
+      "category": "single_date_ndvi",
+      "status": "RAN",
+      "latency_s": 5.7,
+      "picked_tools": [
+        "calculate_ndvi_statistics"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_ndvi_statistics",
+          "arguments": {
+            "date": "2023-07-01",
+            "lat": 30,
+            "lon": 38.25
+          },
+          "ok": false,
+          "error_code": "NO_ACTIVE_FARM",
+          "result_summary": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_ACTIVE_FARM"
+      ],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.05,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified date for the farm aljawf_cand_005. Please ensure the date and farm are correct or use a different date or farm."
+      },
+      "llm_error": null,
+      "answer": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified date for the farm aljawf_cand_005. Please ensure the date and farm are correct or use a different date or farm."
+    },
+    {
+      "id": "q16",
+      "category": "single_date_ndvi",
+      "status": "RAN",
+      "latency_s": 2.6,
+      "picked_tools": [
+        "calculate_ndvi_statistics"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_ndvi_statistics",
+          "arguments": {
+            "date": "2023-07-01",
+            "lat": 30,
+            "lon": 38.25
+          },
+          "ok": false,
+          "error_code": "NO_ACTIVE_FARM",
+          "result_summary": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_ACTIVE_FARM"
+      ],
+      "expected_error": null,
+      "gold_value": 0.836885367419108,
+      "answer_nearest_number": 0.3,
+      "abs_error": 0.5368853674191081,
+      "tolerance": 0.05,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the date 2023-07-01 for the farm aljawf_cand_001. Please ensure the date and farm are correct or use a different date or farm."
+      },
+      "llm_error": null,
+      "answer": "There was no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the date 2023-07-01 for the farm aljawf_cand_001. Please ensure the date and farm are correct or use a different date or farm."
+    },
+    {
+      "id": "q17",
+      "category": "farm_area",
+      "status": "RAN",
+      "latency_s": 2.8,
+      "picked_tools": [
+        "calculate_irrigated_area"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_irrigated_area"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_irrigated_area",
+          "arguments": {
+            "date": "2023-06-10",
+            "lat": 30,
+            "lon": 38.25,
+            "ndvi_threshold": 0.5
+          },
+          "ok": true,
+          "error_code": null,
+          "result_summary": "ok"
+        }
+      ],
+      "all_tools_executed_ok": true,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": 80.60000000000001,
+      "answer_nearest_number": 3.67,
+      "abs_error": 76.93,
+      "tolerance": 5.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 4,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "The irrigated area for the farm aljawf_cand_003 on 2023-06-10 is 3.67 hectares, based on the Sentinel-2 L2A scene acquired on 2023-06-11. The total area considered for this calculation was 400.0 hectares. The NDVI threshold used for this calculation was 0.5."
+      },
+      "llm_error": null,
+      "answer": "The irrigated area for the farm aljawf_cand_003 on 2023-06-10 is 3.67 hectares, based on the Sentinel-2 L2A scene acquired on 2023-06-11. The total area considered for this calculation was 400.0 hectares. The NDVI threshold used for this calculation was 0.5."
+    },
+    {
+      "id": "q18",
+      "category": "two_date_change",
+      "status": "RAN",
+      "latency_s": 5.2,
+      "picked_tools": [
+        "compare_temporal_observations"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "compare_temporal_observations"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "compare_temporal_observations",
+          "arguments": {
+            "date_a": "2023-03-01",
+            "date_b": "2023-09-01",
+            "lat": 30,
+            "lon": 38.25
+          },
+          "ok": false,
+          "error_code": "NO_ACTIVE_FARM",
+          "result_summary": "No vegetated field (NDVI > 0.3, >= 100 px) contains the point on this date; use scope='window' for window statistics."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_ACTIVE_FARM"
+      ],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.05,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "There is no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified date for the farm aljawf_cand_005. Please ensure the date and farm are correct or use a different farm_id or date range."
+      },
+      "llm_error": null,
+      "answer": "There is no vegetated field (NDVI > 0.3, >= 100 px) containing the point on the specified date for the farm aljawf_cand_005. Please ensure the date and farm are correct or use a different farm_id or date range."
+    },
+    {
+      "id": "q19",
+      "status": "SKIPPED",
+      "reason": "multi-year history (many scenes) too slow for the time budget"
+    },
+    {
+      "id": "q20",
+      "category": "identify_by_coordinates",
+      "status": "RAN",
+      "latency_s": 1.1,
+      "picked_tools": [
+        "identify_farm"
+      ],
+      "expected_tools": [
+        "identify_farm"
+      ],
+      "tool_match": true,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "identify_farm",
+          "arguments": {
+            "lon": 38.262,
+            "lat": 30.008
+          },
+          "ok": true,
+          "error_code": null,
+          "result_summary": "ok"
+        }
+      ],
+      "all_tools_executed_ok": true,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 2,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "The farm near the coordinates 38.262E, 30.008N is identified as \"adhoc_38.2620_30.0080\". Please note that this farm is not part of the official catalogue and has not been reviewed."
+      },
+      "llm_error": null,
+      "answer": "The farm near the coordinates 38.262E, 30.008N is identified as \"adhoc_38.2620_30.0080\". Please note that this farm is not part of the official catalogue and has not been reviewed."
+    },
+    {
+      "id": "q21",
+      "category": "missing_imagery",
+      "status": "RAN",
+      "latency_s": 1.4,
+      "picked_tools": [
+        "calculate_ndvi_statistics"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_ndvi_statistics"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_ndvi_statistics",
+          "arguments": {
+            "lat": 30,
+            "lon": 38.25,
+            "date": "2015-01-01"
+          },
+          "ok": false,
+          "error_code": "NO_IMAGERY",
+          "result_summary": "No imagery near 2015-01-01."
+        }
+      ],
+      "all_tools_executed_ok": false,
+      "data_error_codes": [
+        "NO_IMAGERY"
+      ],
+      "expected_error": "NO_IMAGERY",
+      "gold_value": null,
+      "answer_nearest_number": null,
+      "abs_error": null,
+      "tolerance": 0.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 1,
+          "unsupported": [
+            "2"
+          ],
+          "ok": false
+        },
+        "rewrite_requested": true,
+        "after": {
+          "n_numbers": 0,
+          "unsupported": [],
+          "ok": true
+        },
+        "answer_before": "There was no Sentinel-2 imagery available near the specified date for the farm aljawf_cand_004. Please check another date."
+      },
+      "llm_error": null,
+      "answer": "NO_IMAGERY"
+    },
+    {
+      "id": "q22",
+      "category": "farm_area",
+      "status": "RAN",
+      "latency_s": 4.4,
+      "picked_tools": [
+        "calculate_irrigated_area"
+      ],
+      "expected_tools": [
+        "identify_farm",
+        "calculate_irrigated_area"
+      ],
+      "tool_match": false,
+      "args_ok": true,
+      "tool_calls": [
+        {
+          "name": "calculate_irrigated_area",
+          "arguments": {
+            "lon": 38.25,
+            "ndvi_threshold": 0.5,
+            "date": "2023-07-01",
+            "lat": 30
+          },
+          "ok": true,
+          "error_code": null,
+          "result_summary": "ok"
+        }
+      ],
+      "all_tools_executed_ok": true,
+      "data_error_codes": [],
+      "expected_error": null,
+      "gold_value": 126.25,
+      "answer_nearest_number": 20.37,
+      "abs_error": 105.88,
+      "tolerance": 5.0,
+      "behaviour_expected": "answer",
+      "behaviour_ok": null,
+      "verifier": {
+        "before": {
+          "n_numbers": 6,
+          "unsupported": [],
+          "ok": true
+        },
+        "rewrite_requested": false,
+        "after": null,
+        "answer_before": "The irrigated area of the farm aljawf_cand_001 on 2023-07-01 is 20.37 hectares, based on the Sentinel-2 L2A scene with STAC item id S2B_MSIL2A_20230701T080609_R078_T37RDP_20230701T124802. The total area considered for this calculation was 400.0 hectares, and the NDVI threshold used was 0.5. The scene was acquired on 2023-07-01T08:06:09.024000+00:00 and had a valid pixel fraction of 1.0. The CRS used was EPSG:32637."
+      },
+      "llm_error": null,
+      "answer": "The irrigated area of the farm aljawf_cand_001 on 2023-07-01 is 20.37 hectares, based on the Sentinel-2 L2A scene with STAC item id S2B_MSIL2A_20230701T080609_R078_T37RDP_20230701T124802. The total area considered for this calculation was 400.0 hectares, and the NDVI threshold used was 0.5. The scene was acquired on 2023-07-01T08:06:09.024000+00:00 and had a valid pixel fraction of 1.0. The CRS used was EPSG:32637."
+    }
+  ],
+  "farm_coordinate_check": {
+    "calls_with_coordinates_for_catalogue_farm": 13,
+    "correct": 0,
+    "note": "post-hoc: lon/lat passed by the LLM vs catalogue coordinates of the farm_id in the question (tolerance 0.01 deg)"
+  }
+}

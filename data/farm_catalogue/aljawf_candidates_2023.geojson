@@ -1,0 +1,3338 @@
+{
+ "type": "FeatureCollection",
+ "name": "aljawf_candidates_2023",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "_note": "Candidate center-pivot centroids from Sentinel-2 L2A scene S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329, NDVI threshold 0.30 detector (scripts/build_farm_catalogue.py). UNREVIEWED candidates, not ground truth.",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.27472,
+     30.043299
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_001",
+    "name": "Al-Jawf candidate 1",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 23.96,
+    "circularity": 0.6322
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.28692,
+     30.04323
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_003",
+    "name": "Al-Jawf candidate 3",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 14.82,
+    "circularity": 0.6251
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.292613,
+     30.043315
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_004",
+    "name": "Al-Jawf candidate 4",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.76,
+    "circularity": 0.6274
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.289821,
+     30.04278
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_005",
+    "name": "Al-Jawf candidate 5",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 14.87,
+    "circularity": 0.8869
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.272726,
+     30.040962
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_009",
+    "name": "Al-Jawf candidate 9",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 29.85,
+    "circularity": 0.6188
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.201152,
+     30.039225
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_010",
+    "name": "Al-Jawf candidate 10",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 14.06,
+    "circularity": 0.7132
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.269525,
+     30.038861
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_011",
+    "name": "Al-Jawf candidate 11",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.07,
+    "circularity": 0.8541
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.28564,
+     30.038429
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_012",
+    "name": "Al-Jawf candidate 12",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 27.58,
+    "circularity": 0.6907
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.259023,
+     30.038624
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_013",
+    "name": "Al-Jawf candidate 13",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.35,
+    "circularity": 0.7219
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.299924,
+     30.03827
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_014",
+    "name": "Al-Jawf candidate 14",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.38,
+    "circularity": 0.8381
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.255496,
+     30.038388
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_015",
+    "name": "Al-Jawf candidate 15",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.78,
+    "circularity": 0.6807
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.275101,
+     30.037071
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_016",
+    "name": "Al-Jawf candidate 16",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.2,
+    "circularity": 0.668
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.269953,
+     30.03625
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_017",
+    "name": "Al-Jawf candidate 17",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.95,
+    "circularity": 0.6372
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.272517,
+     30.036318
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_018",
+    "name": "Al-Jawf candidate 18",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.16,
+    "circularity": 0.7075
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.26055,
+     30.035661
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_019",
+    "name": "Al-Jawf candidate 19",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 20.1,
+    "circularity": 0.6633
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.254793,
+     30.03578
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_020",
+    "name": "Al-Jawf candidate 20",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.36,
+    "circularity": 0.8315
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.29259,
+     30.03513
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_021",
+    "name": "Al-Jawf candidate 21",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.76,
+    "circularity": 0.6162
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.199944,
+     30.035273
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_022",
+    "name": "Al-Jawf candidate 22",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 28.86,
+    "circularity": 0.5724
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.281178,
+     30.034034
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_023",
+    "name": "Al-Jawf candidate 23",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 79.1,
+    "circularity": 0.8864
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.256716,
+     30.033632
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_024",
+    "name": "Al-Jawf candidate 24",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.25,
+    "circularity": 0.7151
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.264901,
+     30.032775
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_025",
+    "name": "Al-Jawf candidate 25",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 26.71,
+    "circularity": 0.7767
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.269272,
+     30.033661
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_026",
+    "name": "Al-Jawf candidate 26",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.56,
+    "circularity": 0.6166
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.29672,
+     30.033032
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_027",
+    "name": "Al-Jawf candidate 27",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.53,
+    "circularity": 0.8973
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.289436,
+     30.032642
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_028",
+    "name": "Al-Jawf candidate 28",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.93,
+    "circularity": 0.6858
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.269659,
+     30.030085
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_029",
+    "name": "Al-Jawf candidate 29",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.33,
+    "circularity": 0.7082
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.293919,
+     30.029822
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_030",
+    "name": "Al-Jawf candidate 30",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.02,
+    "circularity": 0.8884
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.263931,
+     30.028921
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_031",
+    "name": "Al-Jawf candidate 31",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.31,
+    "circularity": 0.6135
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.266807,
+     30.028674
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_032",
+    "name": "Al-Jawf candidate 32",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.31,
+    "circularity": 0.8523
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.277431,
+     30.028714
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_033",
+    "name": "Al-Jawf candidate 33",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 17.84,
+    "circularity": 0.6813
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.286816,
+     30.028364
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_034",
+    "name": "Al-Jawf candidate 34",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 18.5,
+    "circularity": 0.8985
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.273016,
+     30.0278
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_035",
+    "name": "Al-Jawf candidate 35",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 22.2,
+    "circularity": 0.7615
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.278483,
+     30.02638
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_036",
+    "name": "Al-Jawf candidate 36",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.89,
+    "circularity": 0.7098
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.259859,
+     30.025885
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_037",
+    "name": "Al-Jawf candidate 37",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 14.49,
+    "circularity": 0.6479
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.291192,
+     30.026
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_038",
+    "name": "Al-Jawf candidate 38",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.81,
+    "circularity": 0.9031
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.263908,
+     30.025077
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_039",
+    "name": "Al-Jawf candidate 39",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 18.74,
+    "circularity": 0.7357
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.27838,
+     30.023968
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_040",
+    "name": "Al-Jawf candidate 40",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.24,
+    "circularity": 0.7248
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.220833,
+     30.024837
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_041",
+    "name": "Al-Jawf candidate 41",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.71,
+    "circularity": 0.6322
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.224697,
+     30.024904
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_042",
+    "name": "Al-Jawf candidate 42",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.67,
+    "circularity": 0.6332
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.273398,
+     30.023946
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_043",
+    "name": "Al-Jawf candidate 43",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.48,
+    "circularity": 0.6417
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.297177,
+     30.02429
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_044",
+    "name": "Al-Jawf candidate 44",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 66.2,
+    "circularity": 0.8542
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.275895,
+     30.023944
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_045",
+    "name": "Al-Jawf candidate 45",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 6.27,
+    "circularity": 0.5838
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.285373,
+     30.023278
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_046",
+    "name": "Al-Jawf candidate 46",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 36.73,
+    "circularity": 0.6344
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.258483,
+     30.023811
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_047",
+    "name": "Al-Jawf candidate 47",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.69,
+    "circularity": 0.8303
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.225689,
+     30.023261
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_048",
+    "name": "Al-Jawf candidate 48",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 5.89,
+    "circularity": 0.6086
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.219966,
+     30.021397
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_049",
+    "name": "Al-Jawf candidate 49",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 18.57,
+    "circularity": 0.7043
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.264265,
+     30.021512
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_050",
+    "name": "Al-Jawf candidate 50",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.26,
+    "circularity": 0.5927
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.281996,
+     30.021332
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_051",
+    "name": "Al-Jawf candidate 51",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.86,
+    "circularity": 0.8578
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.258496,
+     30.021186
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_052",
+    "name": "Al-Jawf candidate 52",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.15,
+    "circularity": 0.6496
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.270075,
+     30.021071
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_053",
+    "name": "Al-Jawf candidate 53",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.55,
+    "circularity": 0.7313
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.22556,
+     30.020719
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_054",
+    "name": "Al-Jawf candidate 54",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.62,
+    "circularity": 0.687
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.261499,
+     30.020986
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_055",
+    "name": "Al-Jawf candidate 55",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.12,
+    "circularity": 0.8502
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.272776,
+     30.021073
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_056",
+    "name": "Al-Jawf candidate 56",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.01,
+    "circularity": 0.7037
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.222473,
+     30.019884
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_057",
+    "name": "Al-Jawf candidate 57",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.97,
+    "circularity": 0.8181
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.267341,
+     30.021069
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_058",
+    "name": "Al-Jawf candidate 58",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.31,
+    "circularity": 0.7196
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.287786,
+     30.019244
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_059",
+    "name": "Al-Jawf candidate 59",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.83,
+    "circularity": 0.6314
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.283647,
+     30.018897
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_060",
+    "name": "Al-Jawf candidate 60",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.27,
+    "circularity": 0.6847
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.272922,
+     30.018537
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_061",
+    "name": "Al-Jawf candidate 61",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.31,
+    "circularity": 0.7843
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.267408,
+     30.018512
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_062",
+    "name": "Al-Jawf candidate 62",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.39,
+    "circularity": 0.7976
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.295105,
+     30.019132
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_063",
+    "name": "Al-Jawf candidate 63",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.13,
+    "circularity": 0.6312
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.272183,
+     30.016299
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_064",
+    "name": "Al-Jawf candidate 64",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.2,
+    "circularity": 0.6501
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.268208,
+     30.016279
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_065",
+    "name": "Al-Jawf candidate 65",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.6,
+    "circularity": 0.6533
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.290948,
+     30.017829
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_066",
+    "name": "Al-Jawf candidate 66",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.08,
+    "circularity": 0.7012
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.296415,
+     30.015461
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_067",
+    "name": "Al-Jawf candidate 67",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 22.56,
+    "circularity": 0.7396
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.280561,
+     30.016308
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_068",
+    "name": "Al-Jawf candidate 68",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.58,
+    "circularity": 0.7029
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.27701,
+     30.015967
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_069",
+    "name": "Al-Jawf candidate 69",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 14.54,
+    "circularity": 0.7078
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.292145,
+     30.01418
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_070",
+    "name": "Al-Jawf candidate 70",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.07,
+    "circularity": 0.7069
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.282389,
+     30.014545
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_071",
+    "name": "Al-Jawf candidate 71",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.99,
+    "circularity": 0.7656
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.276508,
+     30.012414
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_072",
+    "name": "Al-Jawf candidate 72",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.39,
+    "circularity": 0.6546
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.282122,
+     30.011288
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_073",
+    "name": "Al-Jawf candidate 73",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.69,
+    "circularity": 0.7043
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.299389,
+     30.011567
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_074",
+    "name": "Al-Jawf candidate 74",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 32.08,
+    "circularity": 0.6564
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.278928,
+     30.011186
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_075",
+    "name": "Al-Jawf candidate 75",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.29,
+    "circularity": 0.8198
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.289622,
+     30.011355
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_076",
+    "name": "Al-Jawf candidate 76",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 18.9,
+    "circularity": 0.7006
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.285447,
+     30.01101
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_077",
+    "name": "Al-Jawf candidate 77",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.79,
+    "circularity": 0.6405
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.291099,
+     30.008884
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_078",
+    "name": "Al-Jawf candidate 78",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.49,
+    "circularity": 0.8331
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.285413,
+     30.007585
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_079",
+    "name": "Al-Jawf candidate 79",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.46,
+    "circularity": 0.6547
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.287376,
+     30.006413
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_080",
+    "name": "Al-Jawf candidate 80",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 7.3,
+    "circularity": 0.6853
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.290211,
+     30.006493
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_081",
+    "name": "Al-Jawf candidate 81",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.33,
+    "circularity": 0.6354
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.294676,
+     30.005254
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_082",
+    "name": "Al-Jawf candidate 82",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.27,
+    "circularity": 0.7207
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.200281,
+     30.003087
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_083",
+    "name": "Al-Jawf candidate 83",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 34.14,
+    "circularity": 0.7046
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.294441,
+     30.001646
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_085",
+    "name": "Al-Jawf candidate 85",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 7.63,
+    "circularity": 0.6397
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.29736,
+     30.001573
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_086",
+    "name": "Al-Jawf candidate 86",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.61,
+    "circularity": 0.8148
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.207815,
+     29.99882
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_087",
+    "name": "Al-Jawf candidate 87",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 37.8,
+    "circularity": 0.5906
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.293283,
+     29.998217
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_088",
+    "name": "Al-Jawf candidate 88",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 23.09,
+    "circularity": 0.7608
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.288959,
+     29.997836
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_089",
+    "name": "Al-Jawf candidate 89",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.56,
+    "circularity": 0.6146
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.288925,
+     29.995438
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_090",
+    "name": "Al-Jawf candidate 90",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.77,
+    "circularity": 0.7159
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.238784,
+     29.994792
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_091",
+    "name": "Al-Jawf candidate 91",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.0,
+    "circularity": 0.7504
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.294551,
+     29.994481
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_092",
+    "name": "Al-Jawf candidate 92",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.66,
+    "circularity": 0.659
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.215418,
+     29.993809
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_093",
+    "name": "Al-Jawf candidate 93",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 62.19,
+    "circularity": 0.9011
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.289177,
+     29.993368
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_094",
+    "name": "Al-Jawf candidate 94",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.13,
+    "circularity": 0.6329
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.291969,
+     29.993488
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_096",
+    "name": "Al-Jawf candidate 96",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.17,
+    "circularity": 0.8063
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.236641,
+     29.992274
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_097",
+    "name": "Al-Jawf candidate 97",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 20.17,
+    "circularity": 0.5947
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.241672,
+     29.993364
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_098",
+    "name": "Al-Jawf candidate 98",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.47,
+    "circularity": 0.7682
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.298606,
+     29.993355
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_099",
+    "name": "Al-Jawf candidate 99",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 22.96,
+    "circularity": 0.6878
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.20338,
+     29.99111
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_100",
+    "name": "Al-Jawf candidate 100",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.34,
+    "circularity": 0.8543
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.297756,
+     29.990905
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_101",
+    "name": "Al-Jawf candidate 101",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.92,
+    "circularity": 0.7854
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.240204,
+     29.990058
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_102",
+    "name": "Al-Jawf candidate 102",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.75,
+    "circularity": 0.7101
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.202134,
+     29.988522
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_103",
+    "name": "Al-Jawf candidate 103",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.76,
+    "circularity": 0.6779
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.224178,
+     29.988896
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_104",
+    "name": "Al-Jawf candidate 104",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 64.54,
+    "circularity": 0.9153
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.20897,
+     29.988245
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_105",
+    "name": "Al-Jawf candidate 105",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.63,
+    "circularity": 0.676
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.298765,
+     29.988727
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_107",
+    "name": "Al-Jawf candidate 107",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 21.03,
+    "circularity": 0.6358
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.212462,
+     29.98756
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_109",
+    "name": "Al-Jawf candidate 109",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.39,
+    "circularity": 0.6959
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.207243,
+     29.986032
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_110",
+    "name": "Al-Jawf candidate 110",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.82,
+    "circularity": 0.8866
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.212468,
+     29.984415
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_112",
+    "name": "Al-Jawf candidate 112",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.39,
+    "circularity": 0.6999
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.208966,
+     29.983721
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_113",
+    "name": "Al-Jawf candidate 113",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.02,
+    "circularity": 0.6857
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.199373,
+     29.983467
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_114",
+    "name": "Al-Jawf candidate 114",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.18,
+    "circularity": 0.6331
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.217131,
+     29.981722
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_115",
+    "name": "Al-Jawf candidate 115",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 32.33,
+    "circularity": 0.6538
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.230904,
+     29.983056
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_116",
+    "name": "Al-Jawf candidate 116",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 17.4,
+    "circularity": 0.6799
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.241683,
+     29.981543
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_118",
+    "name": "Al-Jawf candidate 118",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.69,
+    "circularity": 0.803
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.204154,
+     29.980561
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_119",
+    "name": "Al-Jawf candidate 119",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.55,
+    "circularity": 0.8563
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.244874,
+     29.981446
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_120",
+    "name": "Al-Jawf candidate 120",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.82,
+    "circularity": 0.7162
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.239295,
+     29.980599
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_121",
+    "name": "Al-Jawf candidate 121",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.58,
+    "circularity": 0.6184
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.201772,
+     29.979166
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_122",
+    "name": "Al-Jawf candidate 122",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 14.47,
+    "circularity": 0.7092
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.206884,
+     29.979271
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_123",
+    "name": "Al-Jawf candidate 123",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.7,
+    "circularity": 0.7201
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.226144,
+     29.978601
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_125",
+    "name": "Al-Jawf candidate 125",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 20.62,
+    "circularity": 0.7519
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.239649,
+     29.977126
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_126",
+    "name": "Al-Jawf candidate 126",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.7,
+    "circularity": 0.6963
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.24509,
+     29.978731
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_127",
+    "name": "Al-Jawf candidate 127",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.56,
+    "circularity": 0.7969
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.206656,
+     29.976005
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_129",
+    "name": "Al-Jawf candidate 129",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 6.11,
+    "circularity": 0.6277
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.243721,
+     29.976616
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_130",
+    "name": "Al-Jawf candidate 130",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.48,
+    "circularity": 0.6694
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.23042,
+     29.977539
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_131",
+    "name": "Al-Jawf candidate 131",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 20.86,
+    "circularity": 0.7249
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.225001,
+     29.976021
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_132",
+    "name": "Al-Jawf candidate 132",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.68,
+    "circularity": 0.7528
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.203111,
+     29.976089
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_133",
+    "name": "Al-Jawf candidate 133",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.95,
+    "circularity": 0.6951
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.249256,
+     29.976024
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_134",
+    "name": "Al-Jawf candidate 134",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.71,
+    "circularity": 0.7866
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.253439,
+     29.976043
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_135",
+    "name": "Al-Jawf candidate 135",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.64,
+    "circularity": 0.7831
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.289742,
+     29.97577
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_136",
+    "name": "Al-Jawf candidate 136",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 61.22,
+    "circularity": 0.9065
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.227759,
+     29.973921
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_137",
+    "name": "Al-Jawf candidate 137",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 25.86,
+    "circularity": 0.6009
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.2105,
+     29.974767
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_138",
+    "name": "Al-Jawf candidate 138",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 20.25,
+    "circularity": 0.7179
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.236387,
+     29.973525
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_139",
+    "name": "Al-Jawf candidate 139",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 31.47,
+    "circularity": 0.6462
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.253456,
+     29.972399
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_140",
+    "name": "Al-Jawf candidate 140",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.78,
+    "circularity": 0.7901
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.215377,
+     29.973472
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_141",
+    "name": "Al-Jawf candidate 141",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 35.66,
+    "circularity": 0.6668
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.249281,
+     29.972375
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_142",
+    "name": "Al-Jawf candidate 142",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.79,
+    "circularity": 0.7906
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.200849,
+     29.972274
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_143",
+    "name": "Al-Jawf candidate 143",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.79,
+    "circularity": 0.6378
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.211262,
+     29.971121
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_144",
+    "name": "Al-Jawf candidate 144",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.07,
+    "circularity": 0.6532
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.284303,
+     29.970164
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_146",
+    "name": "Al-Jawf candidate 146",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 21.35,
+    "circularity": 0.5585
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.233875,
+     29.969789
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_147",
+    "name": "Al-Jawf candidate 147",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.27,
+    "circularity": 0.6374
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.200747,
+     29.96911
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_148",
+    "name": "Al-Jawf candidate 148",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.04,
+    "circularity": 0.7155
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.238205,
+     29.969892
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_149",
+    "name": "Al-Jawf candidate 149",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 29.31,
+    "circularity": 0.7608
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.222068,
+     29.968589
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_150",
+    "name": "Al-Jawf candidate 150",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 72.61,
+    "circularity": 0.6942
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.247721,
+     29.968709
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_151",
+    "name": "Al-Jawf candidate 151",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 12.13,
+    "circularity": 0.6663
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.282495,
+     29.966667
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_154",
+    "name": "Al-Jawf candidate 154",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.26,
+    "circularity": 0.719
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.243293,
+     29.966582
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_155",
+    "name": "Al-Jawf candidate 155",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.62,
+    "circularity": 0.8322
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.270796,
+     29.966917
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_156",
+    "name": "Al-Jawf candidate 156",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 21.15,
+    "circularity": 0.7353
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.286588,
+     29.966963
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_157",
+    "name": "Al-Jawf candidate 157",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.23,
+    "circularity": 0.6599
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.231242,
+     29.965952
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_158",
+    "name": "Al-Jawf candidate 158",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.97,
+    "circularity": 0.8985
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.248373,
+     29.965399
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_159",
+    "name": "Al-Jawf candidate 159",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.25,
+    "circularity": 0.6979
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.233813,
+     29.96602
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_160",
+    "name": "Al-Jawf candidate 160",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 3.83,
+    "circularity": 0.6617
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.266535,
+     29.965805
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_161",
+    "name": "Al-Jawf candidate 161",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 18.46,
+    "circularity": 0.6799
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.244593,
+     29.964333
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_162",
+    "name": "Al-Jawf candidate 162",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 15.77,
+    "circularity": 0.7101
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.228967,
+     29.96494
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_163",
+    "name": "Al-Jawf candidate 163",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.9,
+    "circularity": 0.6577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.27226,
+     29.96335
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_164",
+    "name": "Al-Jawf candidate 164",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.24,
+    "circularity": 0.6888
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.217037,
+     29.963453
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_165",
+    "name": "Al-Jawf candidate 165",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 24.24,
+    "circularity": 0.5872
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.296223,
+     29.963264
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_166",
+    "name": "Al-Jawf candidate 166",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 23.29,
+    "circularity": 0.7565
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.22959,
+     29.96203
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_167",
+    "name": "Al-Jawf candidate 167",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.75,
+    "circularity": 0.7279
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.233408,
+     29.962788
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_168",
+    "name": "Al-Jawf candidate 168",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 17.82,
+    "circularity": 0.7858
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.268202,
+     29.962152
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_169",
+    "name": "Al-Jawf candidate 169",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 23.21,
+    "circularity": 0.742
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.254567,
+     29.961704
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_170",
+    "name": "Al-Jawf candidate 170",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 50.35,
+    "circularity": 0.9047
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.214071,
+     29.961102
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_171",
+    "name": "Al-Jawf candidate 171",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.63,
+    "circularity": 0.8728
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.219806,
+     29.961296
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_172",
+    "name": "Al-Jawf candidate 172",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 10.82,
+    "circularity": 0.8053
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.275812,
+     29.961687
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_173",
+    "name": "Al-Jawf candidate 173",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 7.54,
+    "circularity": 0.622
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.279626,
+     29.961793
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_174",
+    "name": "Al-Jawf candidate 174",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 17.16,
+    "circularity": 0.7567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.242038,
+     29.96012
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_175",
+    "name": "Al-Jawf candidate 175",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 26.23,
+    "circularity": 0.7582
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.237805,
+     29.961032
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_176",
+    "name": "Al-Jawf candidate 176",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 5.93,
+    "circularity": 0.7089
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.219678,
+     29.958637
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_178",
+    "name": "Al-Jawf candidate 178",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 11.59,
+    "circularity": 0.706
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.28093,
+     29.959559
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_179",
+    "name": "Al-Jawf candidate 179",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 7.88,
+    "circularity": 0.7614
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.275873,
+     29.958443
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_180",
+    "name": "Al-Jawf candidate 180",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 14.28,
+    "circularity": 0.6857
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.299988,
+     29.959337
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_181",
+    "name": "Al-Jawf candidate 181",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 18.35,
+    "circularity": 0.7443
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.21548,
+     29.958521
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_183",
+    "name": "Al-Jawf candidate 183",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 17.65,
+    "circularity": 0.6964
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.237637,
+     29.958508
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_184",
+    "name": "Al-Jawf candidate 184",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 9.83,
+    "circularity": 0.7429
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.227364,
+     29.957868
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_185",
+    "name": "Al-Jawf candidate 185",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 30.41,
+    "circularity": 0.6317
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.204901,
+     29.957958
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_186",
+    "name": "Al-Jawf candidate 186",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 13.63,
+    "circularity": 0.8484
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.223213,
+     29.957626
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_187",
+    "name": "Al-Jawf candidate 187",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 20.94,
+    "circularity": 0.5983
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.279604,
+     29.957492
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_188",
+    "name": "Al-Jawf candidate 188",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 16.13,
+    "circularity": 0.7263
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.240439,
+     29.956598
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_189",
+    "name": "Al-Jawf candidate 189",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 19.03,
+    "circularity": 0.6182
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.300214,
+     29.956746
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_190",
+    "name": "Al-Jawf candidate 190",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 8.41,
+    "circularity": 0.6383
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.211154,
+     29.95633
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_194",
+    "name": "Al-Jawf candidate 194",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 22.03,
+    "circularity": 0.5809
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.287349,
+     29.957442
+    ]
+   },
+   "properties": {
+    "farm_id": "aljawf_cand_195",
+    "name": "Al-Jawf candidate 195",
+    "label_status": "candidate, unreviewed",
+    "source": "ndvi_threshold_detector",
+    "scene_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329",
+    "area_ha": 30.7,
+    "circularity": 0.6989
+   }
+  }
+ ]
+}

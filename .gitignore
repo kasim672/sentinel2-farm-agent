@@ -1,0 +1,26 @@
+.venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+data/raw/
+data/processed/*.tif
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.tif
+*.tiff
+*.zip
+*.npy
+*.npz
+features/
+.env
+*.key
+
+# project-specific
+data/cache/
+interface/last_result.json
+*.log
+
+PRIVATE.md

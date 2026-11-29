@@ -1,0 +1,96 @@
+% References for the Sentinel-2 farm QA agent. Author lists for the first four
+% arXiv entries and the two ChatGPT entries were checked against arXiv on 2026-11-30.
+% Venues are not listed because they were not verified.
+
+@article{geollmengine2024,
+  title   = {{GeoLLM-Engine}: A Realistic Environment for Building Geospatial Copilots},
+  author  = {Singh, Simranjit and Fore, Michael and Stamoulis, Dimitrios},
+  year    = {2024},
+  eprint  = {2404.15500},
+  archivePrefix = {arXiv}
+}
+
+@article{geollmqa2024,
+  title   = {Evaluating Tool-Augmented Agents in Remote Sensing Platforms},
+  author  = {Singh, Simranjit and Fore, Michael and Stamoulis, Dimitrios},
+  year    = {2024},
+  eprint  = {2405.00709},
+  archivePrefix = {arXiv},
+  note    = {Introduces the GeoLLM-QA benchmark}
+}
+
+@article{geollmsquad2025,
+  title   = {Multi-Agent Geospatial Copilots for Remote Sensing Workflows},
+  author  = {Lee, Chaehong and Paramanayakam, Varatheepan and Karatzas, Andreas and Jian, Yanan and Fore, Michael and Liao, Heming and Yu, Fuxun and Li, Ruopu and Anagnostopoulos, Iraklis and Stamoulis, Dimitrios},
+  year    = {2025},
+  eprint  = {2501.16254},
+  archivePrefix = {arXiv},
+  note    = {Introduces GeoLLM-Squad}
+}
+
+@article{thinkgeo2025,
+  title   = {{ThinkGeo}: Evaluating Tool-Augmented Agents for Remote Sensing Tasks},
+  author  = {Shabbir, Akashah and Munir, Muhammad Akhtar and Dudhane, Akshay and Sheikh, Muhammad Umer and Khan, Muhammad Haris and Fraccaro, Paolo and Moreno, Juan Bernabe and Khan, Fahad Shahbaz and Khan, Salman},
+  year    = {2025},
+  eprint  = {2505.23752},
+  archivePrefix = {arXiv}
+}
+
+@article{geoolm2025,
+  title   = {{Geo-OLM}: Enabling Sustainable Earth Observation Studies with Cost-Efficient Open Language Models \& State-Driven Workflows},
+  author  = {Stamoulis, Dimitrios and Marculescu, Diana},
+  year    = {2025},
+  eprint  = {2504.04319},
+  archivePrefix = {arXiv}
+}
+
+@article{rschatgpt2024,
+  title   = {Remote Sensing {ChatGPT}: Solving Remote Sensing Tasks with {ChatGPT} and Visual Models},
+  author  = {Guo, Haonan and Su, Xin and Wu, Chen and Du, Bo and Zhang, Liangpei and Li, Deren},
+  year    = {2024},
+  eprint  = {2401.09083},
+  archivePrefix = {arXiv}
+}
+
+@article{visualchatgptrs2023,
+  title   = {The Potential of Visual {ChatGPT} for Remote Sensing},
+  author  = {Osco, Lucas Prado and de Lemos, Eduardo Lopes and Gon{\c{c}}alves, Wesley Nunes and Ramos, Ana Paula Marques and Marcato Junior, Jos{\'e}},
+  year    = {2023},
+  eprint  = {2304.13009},
+  archivePrefix = {arXiv}
+}
+
+@article{tucker1979ndvi,
+  title   = {Red and photographic infrared linear combinations for monitoring vegetation},
+  author  = {Tucker, Compton J.},
+  journal = {Remote Sensing of Environment},
+  volume  = {8},
+  number  = {2},
+  pages   = {127--150},
+  year    = {1979},
+  doi     = {10.1016/0034-4257(79)90013-0},
+  note    = {Citation checked against a published reference list}
+}
+
+@misc{esa_s2_baseline,
+  title        = {Sentinel-2 Products Specification / Processing Baseline (04.00 radiometric offset)},
+  author       = {{ESA / Copernicus}},
+  howpublished = {\url{https://sentinels.copernicus.eu/web/sentinel/technical-guides/sentinel-2-msi/processing-baseline} and \url{https://sentiwiki.copernicus.eu/web/s2-processing}},
+  year         = {2022},
+  note         = {Checked against ESA and Google documentation: PB 04.00 from 25 Jan 2022; BOA_ADD_OFFSET = -1000; reflectance=(DN-1000)/10000}
+}
+
+@misc{gee_s2_harmonized,
+  title        = {Harmonized Sentinel-2 MSI Level-2A (SR) -- DN offset harmonization},
+  author       = {{Google Earth Engine Data Catalog}},
+  howpublished = {\url{https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED}},
+  year         = {2022},
+  note         = {Checked against ESA and Google documentation: post-25-Jan-2022 scenes shifted by 1000 to harmonize time series}
+}
+
+@misc{esa_s2_scl,
+  title        = {Sentinel-2 Level-2A Scene Classification (SCL) -- Sen2Cor classes 0--11},
+  author       = {{ESA / Copernicus (Sen2Cor)}},
+  howpublished = {\url{https://sentiwiki.copernicus.eu/web/s2-processing}},
+  note         = {Standard SCL table, classes 0 (no data) to 11 (snow or ice); label wording should be confirmed against product metadata}
+}
