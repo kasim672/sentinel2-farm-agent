@@ -1,6 +1,6 @@
 # Sentinel-2 farm QA agent: tool-grounded question answering over satellite imagery
 
-[![tests](https://github.com/kasim672/sentinel2-farm-qa-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/kasim672/sentinel2-farm-qa-agent/actions)
+[![tests](https://github.com/kasim672/sentinel2-farm-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/kasim672/sentinel2-farm-agent/actions)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![python](https://img.shields.io/badge/python-3.11-blue)
 ![data](https://img.shields.io/badge/data-Sentinel--2%20L2A-green)
@@ -260,7 +260,7 @@ tests/                 unit tests (core, tools, loop, verifier) and integration 
   author  = {Ghanchi, Kasim},
   title   = {Sentinel-2 farm QA agent: tool-grounded question answering over Sentinel-2 imagery},
   year    = {2026},
-  url     = {https://github.com/kasim672/sentinel2-farm-qa-agent}
+  url     = {https://github.com/kasim672/sentinel2-farm-agent}
 }
 ```
 
