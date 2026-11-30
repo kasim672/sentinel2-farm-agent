@@ -15,7 +15,7 @@ Run: `qwen2.5:3b`, temperature 0, seed 0, grounding verifier on, imagery cached 
 
 | Metric | Value |
 |---|---|
-| Questions run | 20 of 22 in the main runs (q06 and q19, multi-year history, run separately for two models, see Results after the fixes) |
+| Questions run | 20 of 22 in the main runs (q06 and q19, multi-year history, run separately for two models, see Results after the fixes; references for both now exist) |
 | Tool selection, exact expected set | 25.0% (5 of 20) |
 | Calls with correct farm coordinates, when a catalogue farm was named | 0 of 13 |
 | Execution success (all tool calls return a result) | 31.3% (5 of 16 questions that called a tool) |
@@ -112,7 +112,7 @@ The model sees six tools (`agent/registry.py`). All return a typed pydantic resu
 | `calculate_ndvi_statistics` | `lon`, `lat`, `date`, `scope` (`farm` or `window`) | `NDVIStats` (mean, median, std, percentiles, pixel count) | `ALL_CLOUDY`, `NO_ACTIVE_FARM`, `NO_IMAGERY`, `OUT_OF_AREA` |
 | `calculate_irrigated_area` | `lon`, `lat`, `date`, NDVI threshold | `AreaResult` (hectares above threshold, window hectares) | `ALL_CLOUDY`, `NO_IMAGERY` |
 | `compare_temporal_observations` | `lon`, `lat`, `date_a`, `date_b` | `CompareResult` | as above |
-| `summarize_farm_history` | `lon`, `lat`, start and end date | per-year NDVI trend | as above |
+| `summarize_farm_history` | `lon`, `lat`, start and end date | NDVI series with one scene per calendar month (lowest scene cloud cover, window valid fraction of at least 0.8) and a per-year trend | as above |
 
 Five more functions exist in `tools/tools.py` and are not exposed to the model: `get_satellite_image`, `filter_cloudy_pixels`, `calculate_ndvi`, `segment_farm` and `generate_change_map`. `segment_farm` uses a replaceable `Segmenter` interface whose default is an NDVI threshold with connected components.
 
@@ -206,10 +206,11 @@ ollama pull qwen2.5:3b
 ollama pull llama3.2:3b
 
 # checks and experiments, from the repository root
-PYTHONPATH=. pytest -m "not integration"                  # 46 tests, about 0.4 s
+PYTHONPATH=. pytest -m "not integration"                  # 55 tests, about 0.5 s
 PYTHONPATH=. python scripts/verify_ndvi.py                # real NDVI, needs network
 PYTHONPATH=. python evaluation/compute_references.py      # 62 s with a cold cache; skips q06 and q19
-PYTHONPATH=. python evaluation/rescore_history.py         # q06/q19 status from saved outputs, no LLM
+PYTHONPATH=. python evaluation/compute_references.py --only q06,q19   # monthly sampling, under 5 min, 8.7 MB of windows
+PYTHONPATH=. python evaluation/rescore_history.py         # q06/q19 status from saved outputs, no LLM; writes a new file, refuses to overwrite
 PYTHONPATH=. python evaluation/run_benchmark.py qwen2.5-3b_v2 --model qwen2.5:3b   # about 4 min with a warm cache
 PYTHONPATH=. python evaluation/run_benchmark.py llama3.2-3b_v2 --model llama3.2:3b # add --gpu-lock FILE on a shared GPU
 PYTHONPATH=. python evaluation/summarize.py qwen2.5-3b qwen2.5-3b_v2 llama3.2-3b_v2
@@ -220,7 +221,7 @@ PYTHONPATH=. python interface/app.py                      # http://127.0.0.1:786
 
 | Step | Measured time |
 |---|---|
-| Unit tests | 0.39 s (46 tests) |
+| Unit tests | see `docs/test_output.txt` (55 tests) |
 | Reference computation, cold imagery cache | 62 s |
 | Benchmark, baseline, 20 questions, warm cache | 118.6 s of model and tool time |
 | Benchmark v2, `qwen2.5:3b`, model unloaded after each call, shared GPU | 219.5 s (mean 10.98 s per question) |
@@ -249,7 +250,7 @@ tests/                 unit tests (core, tools, loop, verifier) and integration 
 - Constrain tool arguments the user did not state (for example `ndvi_threshold`), and test whether the guard should also cover `identify_farm` (swapped lon and lat in q07 and q20; `identify_farm` now returns a hint, untested with a model).
 - Compare tool-capable models that need more than the 3 GB per-model download limit used here (`qwen2.5:7b`, `llama3.1:8b`, 4.7 and 4.9 GB on ollama.com) and repeat runs at non-zero temperature to estimate variation.
 - Replace the pattern-based refusal and clarification detectors by a check that does not depend on phrasing, for example a per-question rule on reply content.
-- Run a model with the `SWAPPED_COORDINATES` hint on q07 and q20, and compute reference values for q06 and q19 with `python evaluation/compute_references.py --only q06,q19` (the q06 search returns 519 scenes, each read as three windows; not yet completed).
+- Run a model with the `SWAPPED_COORDINATES` hint on q07 and q20. Re-run q06 and q19 with a model once the first-tool failure is addressed, so that `summarize_farm_history` is executed and scored against the new references (monthly-sampling trend slopes of -0.0069 and -0.0517 NDVI per year, see `docs/evaluation.md`).
 - Make the integration tests use a vegetated candidate farm instead of the demo point.
 - Add a trained segmentation model through the `Segmenter` interface, once such a model exists and has been validated on reviewed labels.
 

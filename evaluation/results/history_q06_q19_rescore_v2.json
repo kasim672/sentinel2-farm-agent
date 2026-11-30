@@ -1,0 +1,68 @@
+{
+  "reference_summary": {
+    "q06": {
+      "scenes_used": 36,
+      "trend_slope_per_year": -0.006941951305242266,
+      "sampling": "Sampling: one scene per calendar month, lowest scene cloud cover with window valid fraction >= 0.8, at most 3 candidates tested per month. 519 scenes found, 36 used in 36 months, 0 months skipped."
+    },
+    "q19": {
+      "scenes_used": 24,
+      "trend_slope_per_year": -0.051732013447937056,
+      "sampling": "Sampling: one scene per calendar month, lowest scene cloud cover with window valid fraction >= 0.8, at most 3 candidates tested per month. 396 scenes found, 24 used in 24 months, 0 months skipped."
+    }
+  },
+  "reference_status": {
+    "q06": "computed",
+    "q19": "computed"
+  },
+  "rows": [
+    {
+      "run": "qwen2.5-3b_v2_history",
+      "id": "q06",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": true,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    },
+    {
+      "run": "qwen2.5-3b_v2_history",
+      "id": "q19",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": true,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    },
+    {
+      "run": "llama3.2-3b_v2_history",
+      "id": "q06",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": true,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    },
+    {
+      "run": "llama3.2-3b_v2_history",
+      "id": "q19",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": true,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    }
+  ]
+}

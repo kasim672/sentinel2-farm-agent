@@ -387,8 +387,67 @@ def generate_change_map(lon, lat, date_a, date_b, window_km=2.0, out_path=None):
     }
 
 
+HISTORY_MIN_VALID_FRACTION = 0.8
+HISTORY_MAX_CANDIDATES_PER_MONTH = 3
+
+
+def _item_cloud_cover(item) -> float:
+    value = (getattr(item, "properties", None) or {}).get("eo:cloud_cover")
+    return float(value) if value is not None else 100.0
+
+
+def select_monthly_scenes(items, window_valid_fraction,
+                          min_valid_fraction=HISTORY_MIN_VALID_FRACTION,
+                          max_candidates=HISTORY_MAX_CANDIDATES_PER_MONTH):
+    """Pick at most one scene per calendar month for the history tool.
+
+    Within each month (by acquisition date) the scenes are ordered by scene
+    cloud cover (``eo:cloud_cover``, ascending; ties by date). At most
+    ``max_candidates`` scenes are tested per month with
+    ``window_valid_fraction(item)``, the valid-pixel fraction of the farm
+    window from the SCL band. The first scene with a fraction of at least
+    ``min_valid_fraction`` is chosen. A month with no such scene is skipped and
+    reported. ``window_valid_fraction`` may return None for a failed read.
+
+    Returns ``(selected, skipped_months, scl_reads)``; ``selected`` is a list of
+    ``(item, valid_fraction)`` ordered by date.
+    """
+    by_month: dict[str, list] = {}
+    for it in items:
+        by_month.setdefault(it.datetime.strftime("%Y-%m"), []).append(it)
+    selected, skipped, reads = [], [], 0
+    for month in sorted(by_month):
+        ordered = sorted(by_month[month], key=lambda it: (_item_cloud_cover(it), it.datetime))
+        chosen = None
+        for it in ordered[:max_candidates]:
+            reads += 1
+            vf = window_valid_fraction(it)
+            if vf is not None and vf >= min_valid_fraction:
+                chosen = (it, vf)
+                break
+        if chosen is None:
+            skipped.append(month)
+        else:
+            selected.append(chosen)
+    selected.sort(key=lambda pair: pair[0].datetime)
+    return selected, skipped, reads
+
+
+def _scl_valid_fraction(item, lon, lat, window_km):
+    try:
+        scl = stac_data.read_scl_window(item, lon, lat, window_km)
+    except Exception:
+        return None
+    return core.valid_pixel_fraction(core.scl_valid_mask(scl))
+
+
 def summarize_farm_history(lon, lat, start_date, end_date, window_km=2.0,
                            max_cloud_cover=40.0):
+    """NDVI series and trend using at most one scene per calendar month.
+
+    Sampling rule: see ``select_monthly_scenes`` and docs/evaluation.md. The
+    red and NIR windows are read only for the selected scene of each month.
+    """
     if not (_valid_date(start_date) and _valid_date(end_date)):
         return ToolError(code="INVALID_DATES", message="Dates must be YYYY-MM-DD.")
     if not stac_data.point_in_supported_area(lon, lat):
@@ -396,14 +455,16 @@ def summarize_farm_history(lon, lat, start_date, end_date, window_km=2.0,
     items = stac_data.search_items(lon, lat, start_date, end_date, max_cloud_cover)
     if not items:
         return ToolError(code="NO_IMAGERY", message="No imagery in range.")
+    selected, skipped, _ = select_monthly_scenes(
+        items, lambda it: _scl_valid_fraction(it, lon, lat, window_km))
     series = []
-    for it in items:
+    for it, _vf in selected:
         try:
             red, nir, valid, transform, crs, correct = _load_bands(it, lon, lat, window_km)
         except Exception:
             continue
         vf = core.valid_pixel_fraction(valid)
-        if vf < 0.3:
+        if vf < HISTORY_MIN_VALID_FRACTION:
             continue
         ndvi = core.calculate_ndvi(red, nir)
         try:
@@ -421,4 +482,10 @@ def summarize_farm_history(lon, lat, start_date, end_date, window_km=2.0,
     if not series:
         return ToolError(code="ALL_CLOUDY", message="No sufficiently clear scenes.")
     slope = core.linear_trend_per_year([p.date for p in series], [p.ndvi_mean for p in series])
-    return HistoryResult(series=series, trend_slope_per_year=slope)
+    months = len({p.date[:7] for p in series})
+    notes = (f"Sampling: one scene per calendar month, lowest scene cloud cover with "
+             f"window valid fraction >= {HISTORY_MIN_VALID_FRACTION}, at most "
+             f"{HISTORY_MAX_CANDIDATES_PER_MONTH} candidates tested per month. "
+             f"{len(items)} scenes found, {len(series)} used in {months} months, "
+             f"{len(skipped)} months skipped.")
+    return HistoryResult(series=series, trend_slope_per_year=slope, notes=notes)

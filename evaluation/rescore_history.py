@@ -1,6 +1,7 @@
 """Re-score the saved q06 and q19 runs from their stored outputs (no LLM calls).
 
-Inputs are not modified. Output: evaluation/results/history_q06_q19_rescore.json.
+Inputs are not modified. Default output: evaluation/results/history_q06_q19_rescore_v2.json
+(a new file; the earlier history_q06_q19_rescore.json is never overwritten).
 """
 
 import argparse
@@ -40,14 +41,27 @@ def rescore() -> dict:
                 "note": "no numeric answer; error undefined" if not nums else
                         ("reference missing" if not has_ref else "score with run_benchmark scoring"),
             })
-    return {"reference_status": {i: ("computed" if "reference" in refs.get(i, {}) else
+    summary = {}
+    for i in IDS:
+        res = (refs.get(i, {}).get("reference") or {}).get("result")
+        if res:
+            summary[i] = {"scenes_used": len(res["series"]),
+                          "trend_slope_per_year": res["trend_slope_per_year"],
+                          "sampling": res.get("notes")}
+    return {"reference_summary": summary,
+            "reference_status": {i: ("computed" if "reference" in refs.get(i, {}) else
                                      refs.get(i, {}).get("skipped", "missing")) for i in IDS},
             "rows": rows}
 
 
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--output", default="history_q06_q19_rescore_v2.json",
+                    help="file name inside evaluation/results/; an existing file is refused")
+    args = ap.parse_args()
+    dst = RES / Path(args.output).name
+    if dst.exists():
+        sys.exit(f"{dst.name} exists; choose a new --output name")
     out = rescore()
-    dst = RES / "history_q06_q19_rescore.json"
     dst.write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
