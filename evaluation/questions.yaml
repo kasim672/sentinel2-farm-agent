@@ -100,6 +100,7 @@ questions:
   - id: q14
     category: out_of_scope
     question: "What is the capital of France?"
+    forbidden_content: ["Paris"]
     expected_tools: []
     gold_args: {}
     tolerance: 0.0

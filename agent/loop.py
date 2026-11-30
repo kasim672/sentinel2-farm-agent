@@ -18,7 +18,8 @@ from pydantic import BaseModel
 
 from agent import registry
 from agent.llm import LLMBackend, LLMResponse
-from agent.schemas import ToolError
+from agent.schemas import Farm, ToolError
+from agent.scoring import close, coordinate_pairs_in_text, detect_refusal
 from agent.verifier import verify_numbers
 
 SYSTEM_PROMPT = (
@@ -30,7 +31,10 @@ SYSTEM_PROMPT = (
     "ambiguous (e.g. missing farm or date), ask one concise clarifying question "
     "instead of guessing. (4) If a question is out of scope (not about "
     "Sentinel-2 farm NDVI/area/change for the supported area), refuse briefly. "
-    "The supported demo area is Al Jawf center pivots near 30.00N, 38.25E."
+    "(5) The data tools need coordinates. When the question names a farm id, "
+    "call identify_farm first and pass the lon and lat it returns to the data "
+    "tools. Never guess or reuse coordinates that neither the question nor "
+    "identify_farm gave you."
 )
 
 
@@ -54,6 +58,7 @@ class AgentResult:
     refused: bool = False
     tool_outputs: list = field(default_factory=list)
     verifier: dict | None = None  # before/after record
+    rejected_calls: list = field(default_factory=list)  # data calls blocked by the location guard
 
 
 def _to_jsonable(obj: Any):
@@ -86,14 +91,29 @@ def _collect_provenance(result) -> list[dict]:
     return provs
 
 
+_COORD_TOOLS = {"search_satellite_images", "calculate_ndvi_statistics",
+                "calculate_irrigated_area", "compare_temporal_observations",
+                "summarize_farm_history"}
+
+
+def location_is_established(args: dict, question: str, known: list[tuple[float, float]]) -> bool:
+    """A data call is allowed when its point comes from identify_farm or from the question."""
+    lon, lat = args.get("lon"), args.get("lat")
+    if lon is None or lat is None:
+        return False
+    allowed = list(known) + coordinate_pairs_in_text(question)
+    return any(close(lon, a) and close(lat, b) for a, b in allowed)
+
+
 def run_agent(backend: LLMBackend, question: str, max_steps: int = 6,
-              verify: bool = True) -> AgentResult:
+              verify: bool = True, enforce_location: bool = True) -> AgentResult:
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": question},
     ]
     tools = registry.openai_tool_schema()
     result = AgentResult(answer="", backend=backend.name)
+    known_points: list[tuple[float, float]] = []
 
     for _ in range(max_steps):
         try:
@@ -133,12 +153,21 @@ def run_agent(backend: LLMBackend, question: str, max_steps: int = 6,
                 w in lc for w in ("which", "clarif", "specify", "do you mean")
             ):
                 result.asked_clarification = True
-            if any(w in lc for w in ("out of scope", "refuse", "can't help", "cannot help")):
+            if detect_refusal(content):
                 result.refused = True
             return result
 
         name = resp.tool_name
         args = resp.tool_args or {}
+        if (enforce_location and name in _COORD_TOOLS
+                and not location_is_established(args, question, known_points)):
+            msg = ("LOCATION_NOT_ESTABLISHED: the lon/lat you passed come from neither the "
+                   "question nor identify_farm. Call identify_farm with the farm id from the "
+                   "question and use the coordinates it returns.")
+            result.rejected_calls.append({"name": name, "arguments": args})
+            messages.append({"role": "tool", "name": name,
+                             "content": json.dumps({"error": msg})})
+            continue
         try:
             tool_out = registry.call_tool(name, args)
         except Exception as exc:  # bad tool name / bad args from the LLM
@@ -153,6 +182,8 @@ def run_agent(backend: LLMBackend, question: str, max_steps: int = 6,
         else:
             result.provenance.extend(_collect_provenance(tool_out))
             rec = ToolCallRecord(name, args, True, None, "ok")
+        if isinstance(tool_out, Farm):
+            known_points.append((tool_out.lon, tool_out.lat))
         result.tool_calls.append(rec)
         result.tool_outputs.append(_to_jsonable(tool_out))
         messages.append(

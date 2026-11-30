@@ -6,5 +6,5 @@ authors:
   - family-names: Ghanchi
     given-names: Kasim
 license: MIT
-repository-code: "https://github.com/kasim672/sentinel2-farm-qa-agent"
+repository-code: "https://github.com/kasim672/sentinel2-farm-agent"
 date-released: "2026-11-29"

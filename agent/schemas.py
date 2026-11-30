@@ -71,6 +71,7 @@ class ToolError(BaseModel):
         )
     )
     message: str
+    hint: str | None = Field(default=None, description="Optional structured suggestion, e.g. swapped coordinates.")
 
 
 # --------------------------------------------------------------------------- #

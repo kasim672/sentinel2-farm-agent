@@ -248,6 +248,14 @@ def identify_farm(farm_id=None, lon=None, lat=None):
         return ToolError(code="NOT_FOUND", message=f"farm_id {farm_id} not in catalogue.")
     if lon is not None and lat is not None:
         if not stac_data.point_in_supported_area(lon, lat):
+            if stac_data.point_in_supported_area(lat, lon):
+                return ToolError(
+                    code="OUT_OF_AREA",
+                    message="Point outside supported area.",
+                    hint=(f"SWAPPED_COORDINATES: lon={lon} lat={lat} is outside the area, but "
+                          f"lon={lat} lat={lon} is inside. lon is the east-west value, lat the "
+                          f"north-south value. Retry with lon={lat}, lat={lon} if that is intended."),
+                )
             return ToolError(code="OUT_OF_AREA", message="Point outside supported area.")
         return Farm(farm_id=f"adhoc_{lon:.4f}_{lat:.4f}", lon=lon, lat=lat,
                     label_status="adhoc, unreviewed")
