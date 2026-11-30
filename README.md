@@ -4,6 +4,79 @@
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![python](https://img.shields.io/badge/python-3.11-blue)
 ![data](https://img.shields.io/badge/data-Sentinel--2%20L2A-green)
+![status](https://img.shields.io/badge/status-results%20on%2020%20questions%2C%20two%203B%20models-yellow)
+
+A small local language model answers questions about Sentinel-2 farm imagery by calling deterministic tools. The tools compute NDVI, irrigated area and temporal change, and attach a provenance record (scene ids, date, valid-pixel fraction) to every number. A verifier checks that each number in an answer appears in the tool output. A 22-question benchmark was run for `qwen2.5:3b` and `llama3.2:3b` through Ollama: 20 questions in the main runs, plus q06 and q19 (multi-year history) run separately. The best result is 7 of 20 questions with the expected tool set (`qwen2.5:3b`), from one seed and one run per configuration.
+
+## At a glance
+
+| Item | Value |
+|---|---|
+| Research question | Can a 3B model choose the right tools, with the right location, and report only numbers the tools produced? |
+| Data | Sentinel-2 L2A from the Planetary Computer STAC API (Al Jawf, 37.5 to 39.0 E, 29.5 to 30.5 N); 175 unreviewed candidate farms; 22 benchmark questions |
+| Methods | Six tools exposed to the model, location guard, numeric grounding verifier with one rewrite, scoring by tool set, location, execution and unsupported numbers |
+| Status | Results from one seed and one run per configuration. Larger models, repeated runs and QLoRA are not run. |
+| Hardware used | NVIDIA RTX 4060 (8 GB VRAM), 15 GB RAM; inference only, no training |
+
+## Headline results
+
+Source: `evaluation/results/*_results.json`, table from `evaluation/summarize.py`. Full table and notes: [Results after the fixes](#results-after-the-fixes-prompt-v2).
+
+| Run | Model | Guard | Tool set exact | Location correct / checked | Unsupported before / after |
+|---|---|---|---|---|---|
+| qwen2.5-3b (prompt v1) | qwen2.5:3b | none | 5 of 20 (25.0%) | 0 / 13 (post-hoc) | 4 / 0 |
+| qwen2.5-3b_v2 | qwen2.5:3b | on | 7 of 20 (35.0%) | 5 / 5 | 4 / 4 |
+| llama3.2-3b_v2 | llama3.2:3b | on | 5 of 20 (25.0%) | 0 / 0 | 0 / 0 |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[User question] --> L[LLM via Ollama\nqwen2.5:3b, temperature 0]
+  L -->|tool name + JSON arguments| R[registry.call_tool\npydantic validation]
+  R --> T[Deterministic tools\ntools/tools.py]
+  T --> S[STAC search and signing\nPlanetary Computer]
+  T --> C[core.py\nSCL mask, NDVI, area]
+  T -->|typed result with Provenance, or ToolError| L
+  L -->|draft answer| V[Numeric grounding verifier]
+  V -->|all numbers supported| A[Answer with provenance]
+  V -->|unsupported numbers| W[One rewrite request] --> L
+```
+
+Details: [`docs/architecture.md`](docs/architecture.md).
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Abstract](#abstract) and [Key results](#key-results-pre-fix-baseline-prompt-v1)
+- [Results after the fixes](#results-after-the-fixes-prompt-v2)
+- [Data](#data) and [Architecture and methods](#architecture-and-methods)
+- [Evaluation protocol](#evaluation-protocol) and [Results and failure analysis](#results-and-failure-analysis)
+- [Validity and limitations](#validity-and-limitations)
+- [Reproducibility](#reproducibility) and [Repository structure](#repository-structure)
+- [Planned work](#planned-work), [Citation](#citation), [Licence](#licence)
+
+## Quick start
+
+The agent calls no PyTorch code, so no CUDA wheel is needed. The language model runs in Ollama, which uses the GPU. Imagery is streamed from Planetary Computer when a tool runs, so there is no separate data download. The farm catalogue is in the repository.
+
+```bash
+git clone https://github.com/kasim672/sentinel2-farm-agent.git
+cd sentinel2-farm-agent
+python -m venv .venv && . .venv/bin/activate    # Python 3.11
+pip install -r requirements.txt
+
+# unit tests (55 tests, no network)
+python -m pytest -q -p no:cacheprovider -m "not integration"
+
+# first experiment: language model runtime, then the benchmark
+ollama serve &                                  # separate terminal
+ollama pull qwen2.5:3b                          # 1.9 GB
+PYTHONPATH=. python evaluation/run_benchmark.py qwen2.5-3b_rerun --model qwen2.5:3b   # about 4 min with a warm imagery cache
+PYTHONPATH=. python evaluation/summarize.py qwen2.5-3b qwen2.5-3b_v2 qwen2.5-3b_rerun
+```
+
+A new result name keeps the committed result files unchanged. The first run needs network access for the imagery (62 s with a cold cache for the reference step). More commands are in [Reproducibility](#reproducibility). On Windows, run the same commands in PowerShell with `.venv\Scripts\python.exe` and set `$env:PYTHONPATH="."`.
 
 ## Abstract
 
@@ -86,18 +159,7 @@ The candidates are detector output. No candidate has been reviewed against image
 
 ## Architecture and methods
 
-```mermaid
-flowchart LR
-  U[User question] --> L[LLM via Ollama\nqwen2.5:3b, temperature 0]
-  L -->|tool name + JSON arguments| R[registry.call_tool\npydantic validation]
-  R --> T[Deterministic tools\ntools/tools.py]
-  T --> S[STAC search and signing\nPlanetary Computer]
-  T --> C[core.py\nSCL mask, NDVI, area]
-  T -->|typed result with Provenance, or ToolError| L
-  L -->|draft answer| V[Numeric grounding verifier]
-  V -->|all numbers supported| A[Answer with provenance]
-  V -->|unsupported numbers| W[One rewrite request] --> L
-```
+The diagram is shown in the overview at the top of this README.
 
 Details: [`docs/architecture.md`](docs/architecture.md).
 
