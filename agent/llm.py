@@ -39,9 +39,12 @@ class LLMBackend:
 class OllamaBackend(LLMBackend):
     name = "ollama"
 
-    def __init__(self, model: str = "qwen2.5:3b", host: str = "http://127.0.0.1:11434"):
+    def __init__(self, model: str = "qwen2.5:3b", host: str = "http://127.0.0.1:11434",
+                 temperature: float = 0.0, seed: int = 0):
         self.model = model
         self.host = host.rstrip("/")
+        self.temperature = temperature
+        self.seed = seed
 
     def chat(self, messages, tools):
         import requests
@@ -49,7 +52,7 @@ class OllamaBackend(LLMBackend):
         resp = requests.post(
             f"{self.host}/api/chat",
             json={"model": self.model, "messages": messages, "tools": tools, "stream": False,
-                  "options": {"temperature": 0, "seed": 0}},
+                  "options": {"temperature": self.temperature, "seed": self.seed}},
             timeout=300,
         )
         resp.raise_for_status()
@@ -122,7 +125,9 @@ def build_backend(cfg: dict) -> LLMBackend:
     provider = cfg.get("provider", "ollama")
     if provider == "ollama":
         return OllamaBackend(model=cfg.get("model", "qwen2.5:3b"),
-                             host=cfg.get("host", "http://127.0.0.1:11434"))
+                             host=cfg.get("host", "http://127.0.0.1:11434"),
+                             temperature=cfg.get("temperature", 0.0),
+                             seed=cfg.get("seed", 0))
     if provider == "openai":
         return OpenAICompatBackend(
             model=cfg["model"], base_url=cfg["base_url"],

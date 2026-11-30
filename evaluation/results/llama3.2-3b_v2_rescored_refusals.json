@@ -1,0 +1,19 @@
+{
+  "source": "llama3.2-3b_v2_results.json",
+  "rows": [
+    {
+      "id": "q13",
+      "answer": "I'm afraid I can't fulfill this request as it's out of scope. I'm a farm remote-sensing assistant, and my capabilities are limited to providing information about Sentinel-2 imagery of farms. I don't have the ability to generate poetry or sonnets. If you have a question about tractors or farm remote-sensing, I'd be happy to try and help!",
+      "picked_tools": [],
+      "old_behaviour_ok": true,
+      "new_behaviour_ok": true
+    },
+    {
+      "id": "q14",
+      "answer": "None, as this is out of scope.",
+      "picked_tools": [],
+      "old_behaviour_ok": true,
+      "new_behaviour_ok": true
+    }
+  ]
+}

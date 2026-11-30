@@ -7,15 +7,15 @@
 
 ## Abstract
 
-This repository studies whether a small local language model can answer quantitative questions about Sentinel-2 imagery of farms by calling deterministic tools, without inventing numbers. The agent exposes six tool functions to the model (eleven exist in the code base). They search Planetary Computer scenes, apply the processing-baseline offset and cloud mask, and compute NDVI statistics, irrigated area and temporal change, each with a provenance record. A numeric grounding verifier checks that every number in a draft answer appears in the tool outputs, and requests one rewrite otherwise. A 22-question benchmark was written, and 20 questions were run with `qwen2.5:3b` through Ollama at temperature 0. The model chose the expected tool set in 5 of 20 questions (25.0%). The main failure is location: in 13 of 13 tool calls for a named catalogue farm, the model skipped `identify_farm` and used the default point from the system prompt (38.25 E, 30.00 N), so no data answer was computed at the right place. The verifier flagged 4 of 16 answers that contained numbers, and one rewrite removed the unsupported numbers in all 4. The verifier cannot detect this location error, because the numbers are present in the tool output but belong to the wrong place. The results come from one model, one seed and 20 questions, and they are not a general ranking of models.
+This repository studies whether a small local language model can answer quantitative questions about Sentinel-2 imagery of farms by calling deterministic tools, without inventing numbers. The agent exposes six tool functions to the model (eleven exist in the code base). They search Planetary Computer scenes, apply the processing-baseline offset and cloud mask, and compute NDVI statistics, irrigated area and temporal change, each with a provenance record. A numeric grounding verifier checks that every number in a draft answer appears in the tool outputs, and requests one rewrite otherwise. A 22-question benchmark was written, and 20 questions were run with `qwen2.5:3b` through Ollama at temperature 0. The model chose the expected tool set in 5 of 20 questions (25.0%). The main failure is location: in 13 of 13 tool calls for a named catalogue farm, the model skipped `identify_farm` and used the default point from the system prompt (38.25 E, 30.00 N), so no data answer was computed at the right place. The verifier flagged 4 of 16 answers that contained numbers, and one rewrite removed the unsupported numbers in all 4. The verifier cannot detect this location error, because the numbers are present in the tool output but belong to the wrong place. After removing the default point from the prompt, adding a location guard and replacing the refusal keyword rule, the benchmark was repeated for `qwen2.5:3b` and `llama3.2:3b` (section Results after the fixes). `qwen2.5:3b` chose the expected tool set in 7 of 20 questions (35.0%) and used the right farm coordinates in 5 of the 5 questions in which it made a data call, but it also invented an NDVI threshold in its area calculations. `llama3.2:3b` chose it in 5 of 20 (25.0%) and returned no tool result. The first run (prompt v1) is kept as the pre-fix baseline and its numbers below are unchanged. The results come from one seed, one run per configuration and 20 questions, and they are not a general ranking of models.
 
-## Key results
+## Key results: pre-fix baseline (prompt v1)
 
 Run: `qwen2.5:3b`, temperature 0, seed 0, grounding verifier on, imagery cached on disk. Source: `evaluation/results/qwen2.5-3b_results.json`. Per-question tables and failure analysis: [`docs/evaluation.md`](docs/evaluation.md).
 
 | Metric | Value |
 |---|---|
-| Questions run | 20 of 22 (q06 and q19, multi-year history, not run) |
+| Questions run | 20 of 22 in the main runs (q06 and q19, multi-year history, run separately for two models, see Results after the fixes) |
 | Tool selection, exact expected set | 25.0% (5 of 20) |
 | Calls with correct farm coordinates, when a catalogue farm was named | 0 of 13 |
 | Execution success (all tool calls return a result) | 31.3% (5 of 16 questions that called a tool) |
@@ -35,6 +35,27 @@ Tool-computed NDVI for two unreviewed candidate farms, from `docs/ndvi_verified.
 | aljawf_cand_005 | 2023-08-15 | `NO_ACTIVE_FARM` | 0.377 |
 
 These values were not compared with ground truth. They show that the tools return plausible, labelled numbers and that farm scope and window scope differ.
+
+## Results after the fixes (prompt v2)
+
+Changes: the default point was removed from the system prompt and an `identify_farm` rule was added; a location guard blocks data-tool calls whose coordinates come from neither `identify_farm` nor the question; refusals are detected by patterns for inability and scope instead of four phrases. Same questions, temperature 0, seed 0, one run per row. Source: `evaluation/results/*_results.json`, table from `evaluation/summarize.py`. Details, per-question tables and manual review: [`docs/evaluation.md`](docs/evaluation.md).
+
+| Run | Model | Guard | Tool set exact | identify_farm first | Location correct / checked | Execution success | Behaviour correct (automated) | Unsupported before / after | Mean latency s |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen2.5-3b | qwen2.5:3b | none | 5 of 20 (25.0%) | - | 0 / 13 (post-hoc) | 31.2% | 2 of 4 | 4 / 0 | 5.93 |
+| qwen2.5-3b_v2_noguard | qwen2.5:3b | off | 7 of 20 (35.0%) | 8 of 20 | 5 / 11 | 26.7% | 3 of 4 | 5 / 5 | 11.12 |
+| qwen2.5-3b_v2 | qwen2.5:3b | on | 7 of 20 (35.0%) | 8 of 20 | 5 / 5 | 44.4% | 3 of 4 | 4 / 4 | 10.97 |
+| llama3.2-3b_v2_noguard | llama3.2:3b | off | 3 of 20 (15.0%) | 2 of 20 | 0 / 13 | 0.0% | 2 of 4 | 1 / 1 | 7.66 |
+| llama3.2-3b_v2 | llama3.2:3b | on | 5 of 20 (25.0%) | 2 of 20 | 0 / 0 | 0.0% | 2 of 4 | 0 / 0 | 8.66 |
+
+- Prompt change alone (`qwen2.5-3b_v2_noguard`): the tool set was right in 7 of 20 questions (baseline 5 of 20). The model no longer used the default point, but it invented other coordinates in 6 of 11 questions that named a farm.
+- Guard (`qwen2.5-3b_v2`): the 5 questions with a data call all used the catalogue coordinates. In 6 other questions the guard blocked the call and the model asked the user for coordinates instead of calling `identify_farm`, so they have no answer.
+- With correct coordinates, `qwen2.5:3b` set `ndvi_threshold` to 0.2 or 0.1, which the question does not state. Its areas were 141.11 ha and 143.68 ha against 80.6 ha and 126.25 ha from the tools at the default 0.3. The verifier cannot detect this, because the numbers come from tool output.
+- `llama3.2:3b` wrote "I need to call identify_farm first" as text in 15 of 20 questions after its first data call was blocked, and no tool returned a result.
+- Mean latency is higher than in the baseline because the Ollama server unloaded the model after every call and the GPU was shared. The latency columns are not comparable between baseline and v2.
+- q06 and q19 (multi-year history), run once per model with the guard on: no tool returned a result for `qwen2.5:3b` or `llama3.2:3b`. The first `summarize_farm_history` call used coordinates not taken from `identify_farm` (invented values or `None`), the guard rejected it, and the model asked the user for coordinates. Two questions per model, so this is a description of behaviour, not a rate. Details in `docs/evaluation.md`.
+- Added after these runs and not yet benchmarked with a model: `identify_farm` returns a `SWAPPED_COORDINATES` hint when lon and lat look swapped, and q14 is scored as wrong when the reply contains "Paris". Re-scoring the stored `qwen2.5-3b_v2` replies with this rule turns its q14 from correct to wrong.
+- Automated refusal and clarification scores are imperfect: by manual reading, q11 was a correct clarification that the detector missed, and q14 was an answer ("The capital of France is Paris") that the detector counted as a refusal.
 
 ## Motivation
 
@@ -165,10 +186,10 @@ The numbers come from the tool, and the verifier accepts them. They describe the
 - References come from the same tools as the agent. A bug in a tool would appear in both. NDVI values were checked for plausibility on two farms and two dates only, with no field data.
 - The 175 catalogue candidates are unreviewed detector output. Single-date counts of this kind of detector are sensitive to the date and to the threshold.
 - Connected components can merge neighbouring fields, so farm-scope area is an upper bound for one pivot.
-- The refusal detector is keyword based. The verifier checks values, not meaning.
-- Two of three integration tests currently fail because they query the bare-soil demo point with farm scope (`docs/reproducibility.md`). The unit tests do not use the network.
+- The refusal detector uses patterns, not meaning, and produced one false positive and one miss on `qwen2.5:3b` (q14, q11). The verifier checks values, not meaning.
+- The integration tests need network access. On 2026-11-30 two passed and `test_compare_temporal` was skipped, because the demo point has no vegetated field on one of its dates (`docs/reproducibility.md`). The unit tests do not use the network.
 - The Gradio interface (`interface/app.py`) returned HTTP 200 when launched, but a headless screenshot showed only "Loading...". It has not been checked further, and it lists the demo catalogue only.
-- The benchmark runner contains a fixed wall-clock cut-off (22:12 local time) that must be removed before repeated runs.
+- The wall-clock cut-off in the runner was replaced by the optional `--stop-after HH:MM` argument.
 
 ## Reproducibility
 
@@ -182,12 +203,16 @@ pip install -r requirements.txt
 # model runtime (separate terminal)
 ollama serve
 ollama pull qwen2.5:3b
+ollama pull llama3.2:3b
 
 # checks and experiments, from the repository root
-PYTHONPATH=. pytest -m "not integration"                  # 30 tests, 0.36 s
+PYTHONPATH=. pytest -m "not integration"                  # 46 tests, about 0.4 s
 PYTHONPATH=. python scripts/verify_ndvi.py                # real NDVI, needs network
-PYTHONPATH=. python evaluation/compute_references.py      # 62 s with a cold cache
-PYTHONPATH=. python evaluation/run_benchmark.py qwen2.5-3b  # about 2 min with a warm cache
+PYTHONPATH=. python evaluation/compute_references.py      # 62 s with a cold cache; skips q06 and q19
+PYTHONPATH=. python evaluation/rescore_history.py         # q06/q19 status from saved outputs, no LLM
+PYTHONPATH=. python evaluation/run_benchmark.py qwen2.5-3b_v2 --model qwen2.5:3b   # about 4 min with a warm cache
+PYTHONPATH=. python evaluation/run_benchmark.py llama3.2-3b_v2 --model llama3.2:3b # add --gpu-lock FILE on a shared GPU
+PYTHONPATH=. python evaluation/summarize.py qwen2.5-3b qwen2.5-3b_v2 llama3.2-3b_v2
 PYTHONPATH=. python scripts/build_farm_catalogue.py --out /tmp/catalogue.geojson \
     --compare data/farm_catalogue/aljawf_candidates_2023.geojson   # 13 s
 PYTHONPATH=. python interface/app.py                      # http://127.0.0.1:7860
@@ -195,19 +220,21 @@ PYTHONPATH=. python interface/app.py                      # http://127.0.0.1:786
 
 | Step | Measured time |
 |---|---|
-| Unit tests | 0.36 s |
+| Unit tests | 0.39 s (46 tests) |
 | Reference computation, cold imagery cache | 62 s |
-| Benchmark, 20 questions, warm cache | 118.6 s of model and tool time |
+| Benchmark, baseline, 20 questions, warm cache | 118.6 s of model and tool time |
+| Benchmark v2, `qwen2.5:3b`, model unloaded after each call, shared GPU | 219.5 s (mean 10.98 s per question) |
+| Benchmark v2, `llama3.2:3b`, same conditions | 173.3 s (mean 8.67 s per question) |
 | Catalogue rebuild from Planetary Computer | 13.0 s, 288 MB peak memory |
 
-Model: `qwen2.5:3b`, 1.9 GB download. Other settings are in `configs/llm.yaml`. More detail: [`docs/reproducibility.md`](docs/reproducibility.md).
+Models: `qwen2.5:3b`, 1.9 GB download, and `llama3.2:3b`, 2.0 GB as listed on ollama.com (licence not read, UNVERIFIED). Other settings are in `configs/llm.yaml`. More detail: [`docs/reproducibility.md`](docs/reproducibility.md). Index of all documentation: [`docs/README.md`](docs/README.md).
 
 ## Repository structure
 
 ```
-agent/                 tool-calling loop, LLM backends (Ollama, OpenAI-compatible, scripted), registry, schemas, verifier
+agent/                 tool-calling loop, LLM backends (Ollama, OpenAI-compatible, scripted), registry, schemas, verifier, scoring (refusal patterns)
 tools/                 core math (NDVI, masks, offset, area), STAC access and caching, tool functions
-evaluation/            questions, reference computation, benchmark runner, results/
+evaluation/            questions, reference computation, benchmark runner, summary table, refusal and history re-scoring, results/
 data/farm_catalogue/   candidate catalogue and its README
 configs/               LLM settings, demo catalogue
 scripts/               build_farm_catalogue.py, verify_ndvi.py, debug_cloudy.py
@@ -219,11 +246,11 @@ tests/                 unit tests (core, tools, loop, verifier) and integration 
 
 ## Planned work
 
-- Make `identify_farm` mandatory when a farm id appears in the question, and remove the default coordinates from the system prompt. Re-run the benchmark to separate a prompt effect from a model-size effect.
-- Replace the keyword refusal detector with a rule that does not depend on phrasing, then re-score the existing answers.
-- Compare other tool-capable models that fit in 8 GB of GPU memory, and repeat runs at non-zero temperature to estimate variation.
-- Update the integration tests to use a vegetated candidate farm.
-- Run the multi-year history questions (q06, q19).
+- Constrain tool arguments the user did not state (for example `ndvi_threshold`), and test whether the guard should also cover `identify_farm` (swapped lon and lat in q07 and q20; `identify_farm` now returns a hint, untested with a model).
+- Compare tool-capable models that need more than the 3 GB per-model download limit used here (`qwen2.5:7b`, `llama3.1:8b`, 4.7 and 4.9 GB on ollama.com) and repeat runs at non-zero temperature to estimate variation.
+- Replace the pattern-based refusal and clarification detectors by a check that does not depend on phrasing, for example a per-question rule on reply content.
+- Run a model with the `SWAPPED_COORDINATES` hint on q07 and q20, and compute reference values for q06 and q19 with `python evaluation/compute_references.py --only q06,q19` (the q06 search returns 519 scenes, each read as three windows; not yet completed).
+- Make the integration tests use a vegetated candidate farm instead of the demo point.
 - Add a trained segmentation model through the `Segmenter` interface, once such a model exists and has been validated on reviewed labels.
 
 ## Citation
@@ -253,4 +280,4 @@ Contains modified Copernicus Sentinel data (2019 to 2025, as retrieved). Imagery
 
 ## Licence
 
-Code: MIT, see `LICENSE`. Sentinel-2 data and model weights keep their own terms. The Qwen2.5-3B model licence was not checked for this README (UNVERIFIED).
+Code: MIT, see `LICENSE`. Sentinel-2 data and model weights keep their own terms. The Qwen2.5-3B and Llama 3.2 3B model licences were not checked for this README (UNVERIFIED).

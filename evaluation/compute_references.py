@@ -61,12 +61,24 @@ def compute(gold, category):
     return {"type": "value", "result": None}
 
 
-def main():
+def main(argv=None):
+    """Compute references. Default: all questions except the multi-year history ones.
+
+    --only q06,q19 computes just those ids and merges them into the existing file.
+    """
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--only", default="", help="comma-separated question ids to compute and merge")
+    args = ap.parse_args(argv)
+    only = {x for x in args.only.split(",") if x}
     qs = yaml.safe_load(Q.read_text())["questions"]
-    refs = {}
+    refs = json.loads(OUT.read_text()) if only and OUT.exists() else {}
     for item in qs:
-        if item["id"] in ("q06", "q19"):  # multi-year history: too slow for the time budget
-            refs[item["id"]] = {"category": item["category"], "skipped": "multi-year history too slow for time budget"}
+        if only and item["id"] not in only:
+            continue
+        if not only and item["category"] == "multi_year_trend":
+            refs[item["id"]] = {"category": item["category"],
+                                "skipped": "multi-year history; compute with --only"}
             continue
         try:
             refs[item["id"]] = {

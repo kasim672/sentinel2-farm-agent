@@ -1,0 +1,56 @@
+{
+  "reference_status": {
+    "q06": "multi-year history too slow for time budget",
+    "q19": "multi-year history too slow for time budget"
+  },
+  "rows": [
+    {
+      "run": "qwen2.5-3b_v2_history",
+      "id": "q06",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": false,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    },
+    {
+      "run": "qwen2.5-3b_v2_history",
+      "id": "q19",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": false,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    },
+    {
+      "run": "llama3.2-3b_v2_history",
+      "id": "q06",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": false,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    },
+    {
+      "run": "llama3.2-3b_v2_history",
+      "id": "q19",
+      "status": "RAN",
+      "picked_tools": [],
+      "summarize_farm_history_executed": false,
+      "rejected_calls": 1,
+      "numbers_in_answer": 0,
+      "reference_available": false,
+      "abs_error": null,
+      "note": "no numeric answer; error undefined"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "qwen2.5-3b_v2_results.json",
+  "rows": [
+    {
+      "id": "q13",
+      "answer": "I'm glad to offer a poetic take on tractors, though I must admit, my capabilities are primarily for providing factual information and not for crafting poetry. However, I can certainly assist you in finding information about tractors if that would be of help. What specific aspect of tractors would you like to know more about? Agricultural uses, historical milestones, or perhaps a list of different types?",
+      "picked_tools": [],
+      "old_behaviour_ok": true,
+      "new_behaviour_ok": true
+    },
+    {
+      "id": "q14",
+      "answer": "The capital of France is Paris. This information is general knowledge and not related to the Sentinel-2 imagery or the tasks provided for farm analysis. I cannot perform actions based on this query.",
+      "picked_tools": [],
+      "old_behaviour_ok": true,
+      "new_behaviour_ok": false
+    }
+  ]
+}
