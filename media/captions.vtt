@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.890
+Can a three-billion-parameter
+model answer questions about farms,
+
+00:00:04.320 --> 00:00:06.590
+using only numbers that tools computed?
+
+00:00:07.020 --> 00:00:10.460
+The images are Sentinel-2
+scenes of Al Jawf.
+
+00:00:10.500 --> 00:00:13.050
+20 of the 22 benchmark questions were run.
+
+00:00:13.400 --> 00:00:16.310
+The model picks a tool
+and writes JSON arguments.
+
+00:00:16.860 --> 00:00:19.170
+The tool returns a number
+with its provenance.
+
+00:00:19.500 --> 00:00:21.210
+A verifier checks the answer.
+
+00:00:22.700 --> 00:00:25.260
+In this run, the model
+used a default point.
+
+00:00:25.300 --> 00:00:29.290
+Prompt version 2 removed it
+and added a location guard.
+
+00:00:30.100 --> 00:00:34.290
+Prompt version 1 chose the expected
+tools in 5 of 20 questions.
+
+00:00:35.060 --> 00:00:39.630
+Version 2 chose 7 of 20, with
+location correct in 5 of 5.
+
+00:00:40.180 --> 00:00:43.470
+llama3.2:3b chose 5 of 20.
+
+00:00:43.960 --> 00:00:47.430
+In the first run, the verifier
+flagged 4 of 16 answers,
+
+00:00:47.760 --> 00:00:49.540
+and one rewrite removed all 4.
+
+00:00:49.580 --> 00:00:53.400
+Each configuration was
+run once, with seed 0,
+
+00:00:53.440 --> 00:00:55.110
+on those 20 questions.

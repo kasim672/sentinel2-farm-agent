@@ -4,7 +4,7 @@ Point catalogues that the agent resolves `farm_id` against (`tools.identify_farm
 
 ## `aljawf_candidates_2023.geojson`
 
-175 candidate center-pivot centroids in the Al Jawf region, Saudi Arabia. Label status: `candidate, unreviewed`. No candidate has been checked against imagery or field data, and the file is not ground truth.
+175 candidate center-pivot centroids in the Al Jawf region, Saudi Arabia. Label status: `candidate`. Each point is detector output, so the file is a candidate list and serves as an input for the tools.
 
 | Item | Value |
 |---|---|
@@ -38,4 +38,4 @@ Both modes were run on 2026-11-30. Each produced 175 candidates with the same id
 
 ## `configs/farm_catalogue.geojson` (demo)
 
-Five hand-placed demo points near 30.00 N, 38.25 E, also `demo, unreviewed`. They are used by the integration tests and the Gradio interface. The first point (38.25 E, 30.00 N) has no vegetated field on 2023-05-15 and 2023-11-15, so farm-scope statistics there return `NO_ACTIVE_FARM`.
+Five hand-placed demo points near 30.00 N, 38.25 E, also labelled `demo`. They are used by the integration tests and the Gradio interface. The first point (38.25 E, 30.00 N) has no vegetated field on 2023-05-15 and 2023-11-15, so farm-scope statistics there return `NO_ACTIVE_FARM`.

@@ -106,7 +106,233 @@
   },
   "q06": {
     "category": "multi_year_trend",
-    "skipped": "multi-year history too slow for time budget"
+    "expected_behaviour": "answer",
+    "expected_error": null,
+    "reference": {
+      "type": "value",
+      "result": {
+        "series": [
+          {
+            "date": "2021-01-12",
+            "ndvi_mean": 0.3963135823065731,
+            "valid_pixel_fraction": 0.9995,
+            "item_id": "S2B_MSIL2A_20210112T081219_R078_T37RDP_20210112T205122"
+          },
+          {
+            "date": "2021-02-26",
+            "ndvi_mean": 0.4513983608438359,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20210226T080911_R078_T37RDP_20210226T190952"
+          },
+          {
+            "date": "2021-03-28",
+            "ndvi_mean": 0.4572888552733428,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20210328T080601_R078_T37RDP_20210328T203821"
+          },
+          {
+            "date": "2021-04-02",
+            "ndvi_mean": 0.4634069393962303,
+            "valid_pixel_fraction": 0.9991,
+            "item_id": "S2B_MSIL2A_20210402T080609_R078_T37RDP_20210524T155249"
+          },
+          {
+            "date": "2021-05-12",
+            "ndvi_mean": 0.32560355334220337,
+            "valid_pixel_fraction": 0.9991,
+            "item_id": "S2B_MSIL2A_20210512T080609_R078_T37RDP_20210605T180342"
+          },
+          {
+            "date": "2021-06-28",
+            "ndvi_mean": 0.29769301867290254,
+            "valid_pixel_fraction": 0.9999,
+            "item_id": "S2B_MSIL2A_20210628T075609_R035_T37RDP_20210629T232110"
+          },
+          {
+            "date": "2021-07-28",
+            "ndvi_mean": 0.33099500199748205,
+            "valid_pixel_fraction": 0.9999,
+            "item_id": "S2B_MSIL2A_20210728T075609_R035_T37RDP_20210728T190716"
+          },
+          {
+            "date": "2021-08-20",
+            "ndvi_mean": 0.3362330358976058,
+            "valid_pixel_fraction": 0.9996,
+            "item_id": "S2B_MSIL2A_20210820T080609_R078_T37RDP_20210820T144528"
+          },
+          {
+            "date": "2021-09-06",
+            "ndvi_mean": 0.30385724702485695,
+            "valid_pixel_fraction": 0.9999,
+            "item_id": "S2B_MSIL2A_20210906T075609_R035_T37RDP_20210906T155008"
+          },
+          {
+            "date": "2021-10-06",
+            "ndvi_mean": 0.3500270632543736,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20211006T075809_R035_T37RDP_20211006T173006"
+          },
+          {
+            "date": "2021-11-23",
+            "ndvi_mean": 0.36686384809502415,
+            "valid_pixel_fraction": 0.9996,
+            "item_id": "S2A_MSIL2A_20211123T081241_R078_T37RDP_20211123T194423"
+          },
+          {
+            "date": "2021-12-03",
+            "ndvi_mean": 0.3636790303814994,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20211203T081321_R078_T37RDP_20211203T202358"
+          },
+          {
+            "date": "2022-01-24",
+            "ndvi_mean": 0.33161857689135316,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220124T080119_R035_T37RDP_20220512T224830"
+          },
+          {
+            "date": "2022-02-08",
+            "ndvi_mean": 0.3667827082873284,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20220208T080101_R035_T37RDP_20220220T103456"
+          },
+          {
+            "date": "2022-03-28",
+            "ndvi_mean": 0.49473217635356687,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220328T080609_R078_T37RDP_20240522T074409"
+          },
+          {
+            "date": "2022-04-04",
+            "ndvi_mean": 0.5081949396202979,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220404T075609_R035_T37RDP_20240526T093025"
+          },
+          {
+            "date": "2022-05-24",
+            "ndvi_mean": 0.37218666014027135,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220524T075609_R035_T37RDP_20220524T211135"
+          },
+          {
+            "date": "2022-06-23",
+            "ndvi_mean": 0.29567407940653234,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220623T075619_R035_T37RDP_20220624T021703"
+          },
+          {
+            "date": "2022-07-18",
+            "ndvi_mean": 0.2209758717621608,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20220718T075621_R035_T37RDP_20220718T200223"
+          },
+          {
+            "date": "2022-08-22",
+            "ndvi_mean": 0.29770621304979533,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220822T075609_R035_T37RDP_20220823T024655"
+          },
+          {
+            "date": "2022-09-01",
+            "ndvi_mean": 0.26652338650699703,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220901T075609_R035_T37RDP_20220902T021227"
+          },
+          {
+            "date": "2022-10-04",
+            "ndvi_mean": 0.3224605123775368,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20221004T080759_R078_T37RDP_20221004T225703"
+          },
+          {
+            "date": "2022-11-03",
+            "ndvi_mean": 0.4226542988119361,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20221103T081009_R078_T37RDP_20221103T231638"
+          },
+          {
+            "date": "2022-12-15",
+            "ndvi_mean": 0.3046201366140248,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20221215T080331_R035_T37RDP_20221215T232935"
+          },
+          {
+            "date": "2023-01-12",
+            "ndvi_mean": 0.3620123249323198,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230112T081209_R078_T37RDP_20240813T083424"
+          },
+          {
+            "date": "2023-02-28",
+            "ndvi_mean": 0.46544480652840187,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329"
+          },
+          {
+            "date": "2023-03-28",
+            "ndvi_mean": 0.5736594943172496,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20230328T080601_R078_T37RDP_20230328T132011"
+          },
+          {
+            "date": "2023-04-07",
+            "ndvi_mean": 0.4739018937419358,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20230407T080611_R078_T37RDP_20230407T130308"
+          },
+          {
+            "date": "2023-05-02",
+            "ndvi_mean": 0.5779733801652287,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230502T080609_R078_T37RDP_20240902T031048"
+          },
+          {
+            "date": "2023-06-21",
+            "ndvi_mean": 0.2334393324819858,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230621T080609_R078_T37RDP_20240912T141521"
+          },
+          {
+            "date": "2023-07-01",
+            "ndvi_mean": 0.2869057742018724,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230701T080609_R078_T37RDP_20230701T124802"
+          },
+          {
+            "date": "2023-08-20",
+            "ndvi_mean": 0.45413185932239647,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230820T080609_R078_T37RDP_20230820T141719"
+          },
+          {
+            "date": "2023-09-04",
+            "ndvi_mean": 0.38908339261028796,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20230904T080611_R078_T37RDP_20230904T151210"
+          },
+          {
+            "date": "2023-10-01",
+            "ndvi_mean": 0.37822022400469785,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20231001T075731_R035_T37RDP_20231001T133407"
+          },
+          {
+            "date": "2023-11-08",
+            "ndvi_mean": 0.28306409817945366,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20231108T081039_R078_T37RDP_20241031T112014"
+          },
+          {
+            "date": "2023-12-03",
+            "ndvi_mean": 0.2125574805245188,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20231203T081311_R078_T37RDP_20231203T122746"
+          }
+        ],
+        "trend_slope_per_year": -0.006941951305242266,
+        "notes": "Sampling: one scene per calendar month, lowest scene cloud cover with window valid fraction >= 0.8, at most 3 candidates tested per month. 519 scenes found, 36 used in 36 months, 0 months skipped."
+      }
+    }
   },
   "q07": {
     "category": "identify_by_coordinates",
@@ -309,7 +535,161 @@
   },
   "q19": {
     "category": "multi_year_trend",
-    "skipped": "multi-year history too slow for time budget"
+    "expected_behaviour": "answer",
+    "expected_error": null,
+    "reference": {
+      "type": "value",
+      "result": {
+        "series": [
+          {
+            "date": "2022-01-24",
+            "ndvi_mean": 0.33818118154018,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220124T080119_R035_T37RDP_20220512T224830"
+          },
+          {
+            "date": "2022-02-08",
+            "ndvi_mean": 0.3562663160680459,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20220208T080101_R035_T37RDP_20220220T103456"
+          },
+          {
+            "date": "2022-03-28",
+            "ndvi_mean": 0.5293371430481487,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220328T080609_R078_T37RDP_20240522T074409"
+          },
+          {
+            "date": "2022-04-04",
+            "ndvi_mean": 0.544612484210795,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220404T075609_R035_T37RDP_20240526T093025"
+          },
+          {
+            "date": "2022-05-24",
+            "ndvi_mean": 0.4353139146981033,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220524T075609_R035_T37RDP_20220524T211135"
+          },
+          {
+            "date": "2022-06-23",
+            "ndvi_mean": 0.3305760314791505,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220623T075619_R035_T37RDP_20220624T021703"
+          },
+          {
+            "date": "2022-07-18",
+            "ndvi_mean": 0.3296710664444984,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20220718T075621_R035_T37RDP_20220718T200223"
+          },
+          {
+            "date": "2022-08-22",
+            "ndvi_mean": 0.39754475463891187,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220822T075609_R035_T37RDP_20220823T024655"
+          },
+          {
+            "date": "2022-09-01",
+            "ndvi_mean": 0.3933059484168972,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20220901T075609_R035_T37RDP_20220902T021227"
+          },
+          {
+            "date": "2022-10-04",
+            "ndvi_mean": 0.5006859412534336,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20221004T080759_R078_T37RDP_20221004T225703"
+          },
+          {
+            "date": "2022-11-03",
+            "ndvi_mean": 0.44930651682901024,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20221103T081009_R078_T37RDP_20221103T231638"
+          },
+          {
+            "date": "2022-12-15",
+            "ndvi_mean": 0.2831564530429998,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20221215T080331_R035_T37RDP_20221215T232935"
+          },
+          {
+            "date": "2023-01-12",
+            "ndvi_mean": 0.2760326889550371,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230112T081209_R078_T37RDP_20240813T083424"
+          },
+          {
+            "date": "2023-02-28",
+            "ndvi_mean": 0.43831535934526644,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230228T075849_R035_T37RDP_20230301T190329"
+          },
+          {
+            "date": "2023-03-28",
+            "ndvi_mean": 0.6344981961487106,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20230328T080601_R078_T37RDP_20230328T132011"
+          },
+          {
+            "date": "2023-04-07",
+            "ndvi_mean": 0.5550257208208874,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20230407T080611_R078_T37RDP_20230407T130308"
+          },
+          {
+            "date": "2023-05-02",
+            "ndvi_mean": 0.616108022717534,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230502T080609_R078_T37RDP_20240902T031048"
+          },
+          {
+            "date": "2023-06-21",
+            "ndvi_mean": 0.21713040033197384,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230621T080609_R078_T37RDP_20240912T141521"
+          },
+          {
+            "date": "2023-07-01",
+            "ndvi_mean": 0.1781207280562485,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230701T080609_R078_T37RDP_20230701T124802"
+          },
+          {
+            "date": "2023-08-20",
+            "ndvi_mean": 0.44452770332168096,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20230820T080609_R078_T37RDP_20230820T141719"
+          },
+          {
+            "date": "2023-09-04",
+            "ndvi_mean": 0.41797873067179225,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20230904T080611_R078_T37RDP_20230904T151210"
+          },
+          {
+            "date": "2023-10-01",
+            "ndvi_mean": 0.4013740486028201,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20231001T075731_R035_T37RDP_20231001T133407"
+          },
+          {
+            "date": "2023-11-08",
+            "ndvi_mean": 0.2560500210215116,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2B_MSIL2A_20231108T081039_R078_T37RDP_20241031T112014"
+          },
+          {
+            "date": "2023-12-03",
+            "ndvi_mean": 0.17778761311948144,
+            "valid_pixel_fraction": 1.0,
+            "item_id": "S2A_MSIL2A_20231203T081311_R078_T37RDP_20231203T122746"
+          }
+        ],
+        "trend_slope_per_year": -0.051732013447937056,
+        "notes": "Sampling: one scene per calendar month, lowest scene cloud cover with window valid fraction >= 0.8, at most 3 candidates tested per month. 396 scenes found, 24 used in 24 months, 0 months skipped."
+      }
+    }
   },
   "q20": {
     "category": "identify_by_coordinates",

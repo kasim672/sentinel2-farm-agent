@@ -36,7 +36,7 @@ On 2026-11-30, `python -m pytest -q -m integration` gave 2 passed and 1 skipped 
 ## Benchmark settings
 
 - Backend: Ollama, temperature 0, seed 0, grounding verifier on, up to 6 tool steps per question.
-- Questions: 22 in `evaluation/questions.yaml`. 20 were scored in the main runs. q06 and q19 (multi-year history) were run separately (`--only q06,q19`, files `*_v2_history_results.json`) and have no reference values.
+- Questions: 22 in `evaluation/questions.yaml`. 20 were scored in the main runs. q06 and q19 (multi-year history) were run separately (`--only q06,q19`, files `*_v2_history_results.json`) and had no reference values at the time. References were computed afterwards with the monthly sampling rule of `summarize_farm_history` (see `docs/evaluation.md`).
 - Reference values: `evaluation/references.json`, computed with the same tools by `evaluation/compute_references.py`. They are consistency references, not ground truth.
 - Result files: `evaluation/results/qwen2.5-3b_results.json` (baseline), and `qwen2.5-3b_v2`, `qwen2.5-3b_v2_noguard`, `llama3.2-3b_v2`, `llama3.2-3b_v2_noguard` (after the fixes). The baseline file is not modified.
 - Runner options: `--model`, `--temperature`, `--seed`, `--gpu-lock FILE` (exclusive `flock` held around the model calls of one question), `--stop-after HH:MM` (start no new question after that local time), `--no-location-guard`. The earlier fixed cut-off (22:12) was removed.
